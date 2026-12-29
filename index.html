@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Mijn training</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Je eigen trainingslogboek. Alles blijft op je gsm.">
+<meta name="theme-color" content="#0a0908">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Mijn training">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icoon-180.png">
+<link rel="icon" href="icoon-192.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>@font-face{font-family:"Bebas Neue";font-weight:400;font-style:normal;font-display:swap;src:url(letters/bebas-neue-latin-400-normal.woff2) format("woff2")}@font-face{font-family:"DM Sans";font-weight:400;font-style:italic;font-display:swap;src:url(letters/dm-sans-latin-400-italic.woff2) format("woff2")}@font-face{font-family:"DM Sans";font-weight:400;font-style:normal;font-display:swap;src:url(letters/dm-sans-latin-400-normal.woff2) format("woff2")}@font-face{font-family:"DM Sans";font-weight:500;font-style:normal;font-display:swap;src:url(letters/dm-sans-latin-500-normal.woff2) format("woff2")}@font-face{font-family:"DM Sans";font-weight:600;font-style:normal;font-display:swap;src:url(letters/dm-sans-latin-600-normal.woff2) format("woff2")}@font-face{font-family:"DM Sans";font-weight:700;font-style:normal;font-display:swap;src:url(letters/dm-sans-latin-700-normal.woff2) format("woff2")}</style>
+<style>
+:root{color-scheme:dark;--bg:#0a0908;--card:#171513;--field:#22201c;--line:#35312b;--ring:#5d574d;--ink:#f6f2ea;--soft:#a8a196;--gold:#c9ab58;--on-gold:#17130a;--red:#f08a80;--head:"Bebas Neue","Arial Narrow",Impact,sans-serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+html{background:var(--bg)}
+body{margin:0;color:var(--ink);font:16px/1.45 "DM Sans",system-ui,sans-serif;display:flex;flex-direction:column;background:radial-gradient(circle at 92% 170px,#2b0f0e 0,#2b0f0e00 260px),radial-gradient(circle at 20% 75%,#1d180e 0,#1d180e00 420px),var(--bg)}
+main{flex:1;overflow-y:auto;overscroll-behavior:contain}
+.in{max-width:640px;margin:0 auto;padding-inline:16px}
+h1,h2,h3{margin:0;font-weight:400;line-height:1}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;min-height:44px;border-radius:10px;touch-action:manipulation}
+button:disabled{opacity:.4}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+header{padding-top:20px}
+header .in:first-child{padding-bottom:18px;border-bottom:1px solid var(--line)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.top p{margin:0;font:17px var(--head);letter-spacing:.16em;color:var(--gold)}
+#date{flex:none;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);background:var(--field);border:1px solid var(--line);border-radius:99px;padding:6px 14px}
+h1{font:clamp(60px,19vw,84px)/.9 var(--head);margin-top:12px}
+h1 span{display:block}
+#title2{color:var(--gold)}
+#week{margin:8px 0 0;color:var(--soft);letter-spacing:.03em}
+#live{border-bottom:1px solid var(--line);background:var(--bg);padding:14px 0}
+.liverow{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+#livename{font:30px/1 var(--head)}
+#clock{font:52px/1 var(--head);color:var(--gold);font-variant-numeric:tabular-nums}
+#clock.plan{font-size:26px}
+#prog{margin-top:8px}
+article h2.cat,.slot h2{font:32px/1 var(--head);color:var(--gold);letter-spacing:.03em;flex:1}
+.name{margin:2px 0 0;font-size:19px;line-height:1.25;overflow-wrap:anywhere}
+.slot small{display:block;font-size:15px;font-weight:400;color:var(--soft)}
+.wk{width:100%;border-radius:0;text-align:right;padding:8px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:60px;border-bottom:1px solid var(--line);color:var(--soft)}
+.wk small{display:block;font-size:14px;color:var(--gold)}
+.wk b{text-align:left;font:26px/1 var(--head)}
+.wk.ok b{color:var(--ink)}.wk.ok span{color:var(--gold)}
+#start{min-height:84px;font:36px/1 var(--head);letter-spacing:.04em;margin:20px 0 14px}
+.time{font:clamp(84px,30vw,130px)/1 var(--head);color:var(--gold);margin:14px 0 0!important}
+.done h2{font:40px/1 var(--head)}
+#prog div{display:flex;justify-content:space-between;font-size:14px;font-weight:600;color:var(--soft)}
+#prog b{color:var(--gold)}
+#prog i{display:block;height:5px;border-radius:9px;background:var(--line);margin-top:6px;overflow:hidden}
+#prog i::before{content:"";display:block;height:100%;width:var(--p,0%);background:var(--gold);border-radius:9px;transition:width .25s}
+@media(prefers-reduced-motion:reduce){#prog i::before{transition:none}}
+article{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 16px 8px;margin-top:14px}
+article>div:first-child{display:flex;align-items:baseline;gap:10px}
+article h2{flex:1;font-size:20px;font-weight:600;line-height:1.2;overflow-wrap:anywhere}
+.swap{display:inline;min-height:0;padding:6px 0;margin:-6px 0;text-align:left;font-weight:600;border-radius:4px}
+.swap svg{width:16px;margin-left:7px;vertical-align:-2px;fill:none;stroke:var(--gold);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.slot{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-height:76px;margin-top:14px;padding:0 16px;border:1.5px dashed var(--ring);border-radius:18px;text-align:left;font-weight:600;font-size:17px}
+.slot svg{width:24px;flex:none;fill:none;stroke:var(--gold);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+#pick{height:min(660px,calc(100% - 24px))}
+#pick[open]{display:flex;flex-direction:column}
+#plist{flex:1;overflow-y:auto;margin:14px -8px 0;padding:0 8px;align-content:start}
+#plist button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:54px;padding:6px 4px;text-align:left;border-bottom:1px solid var(--line);border-radius:0;font-weight:500}
+#plist.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#plist.cats button{display:block;min-height:68px;padding:0;text-align:center;border:1px solid var(--line);background:var(--field);border-radius:14px;font:26px/1 var(--head);letter-spacing:.04em}
+#plist.cats button:last-child{grid-column:1/-1}
+#plist h3{font:22px/1 var(--head);letter-spacing:.04em;color:var(--gold);margin:8px 4px 4px}
+#plist button~h3{margin-top:24px}
+#plist small{font-size:14px;color:var(--gold);flex:none}
+#plist .own{color:var(--gold);font-weight:600!important}
+.goal{font:25px/1 var(--head);color:var(--gold);white-space:nowrap}
+.tip{font-style:italic;color:var(--soft);margin:3px 0 0;font-size:15px}
+.small{font-size:14px;color:var(--soft);margin:3px 0 0}
+.link{color:var(--gold);font-weight:600;font-size:15px;padding:0 10px}
+.set{display:grid;grid-template-columns:48px minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center;margin-top:8px}
+.heads{font-size:13px;color:var(--soft);text-align:center;margin-top:12px}
+.step{display:grid;grid-template-columns:38px minmax(0,1fr) 38px;background:var(--field);border-radius:12px;height:48px}
+.step button{font-size:22px;height:48px;color:var(--soft);padding:0}
+.step input{width:100%;border:0;background:none;text-align:center;padding:0;font-weight:600;font-size:18px;border-radius:6px}
+.step input::placeholder{color:var(--soft);font-weight:400}
+.tick{width:48px;height:48px;border:2.5px solid var(--ring);border-radius:50%;padding:0;font-weight:700;color:var(--soft)}
+span.tick{display:grid;place-items:center;border-color:transparent}
+.tick[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--on-gold)}
+.rest{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:50px;margin-top:12px;border:1px solid var(--line);background:var(--field);border-radius:12px;font-size:15px;font-weight:600;letter-spacing:.05em;color:var(--soft);font-variant-numeric:tabular-nums}
+.rest svg{width:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.stats div,.cal{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.stats span{color:var(--soft);font-size:15px}
+.stats span:first-child{display:block;color:var(--ink)}
+.stats b{font:46px/1 var(--head);color:var(--gold);margin-right:7px}
+.stats small{display:block;font-size:14px;color:var(--soft)}
+.cal{margin-top:12px;padding:10px 8px 14px}
+.calhead{display:flex;align-items:center;justify-content:space-between}
+.calhead h2{font:28px/1 var(--head);letter-spacing:.03em}
+.calhead button{width:48px;padding:0}
+.calhead svg{width:24px;vertical-align:middle;fill:none;stroke:var(--gold);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:4px;text-align:center}
+.grid i{font-style:normal;font-size:14px;color:var(--soft);padding:6px 0}
+.grid span,.grid button{height:46px;min-height:0;padding:7px 0 0;font-size:17px;line-height:1.3;border:2px solid transparent;border-radius:10px;font-variant-numeric:tabular-nums}
+.grid button{display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
+.grid .on{font-weight:700;color:var(--gold)}
+.grid .on::after{content:"";display:block;width:8px;height:8px;border-radius:50%;background:var(--gold);margin:1px auto 0}
+.grid .today{border-color:var(--gold)}
+.grid .sel{background:#3a3019}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:16px}
+.tabs button{border:1.5px solid var(--line);border-radius:99px;padding:0;white-space:nowrap;font-size:14px;font-weight:600;color:var(--soft)}
+.tabs button[aria-pressed=true]{border-color:var(--gold);background:#2a2312;color:var(--gold)}
+.body svg{display:block;width:100%;max-width:460px;margin:4px auto 0}
+.scale{display:flex;align-items:center;justify-content:center;gap:10px;font-size:14px;color:var(--soft);margin-top:10px}
+.scale i{width:90px;height:8px;border-radius:9px;background:linear-gradient(90deg,#574a28,#ffc62e)}
+.sub{font:28px/1 var(--head);letter-spacing:.03em;padding:6px 8px 4px}
+.web{display:block;width:100%;max-width:460px;margin:6px auto 0}
+.web text{fill:var(--soft);font-size:15px}
+.ring{fill:none;stroke:var(--line);stroke-width:1.2}
+.old{fill:#a8a19633;stroke:#a8a196;stroke-width:2;stroke-linejoin:round}
+.new{fill:#c9ab5855;stroke:var(--gold);stroke-width:2.5;stroke-linejoin:round}
+.web circle{fill:var(--gold)}
+.key{display:flex;justify-content:center;gap:20px;font-size:14px;color:var(--soft)}
+.key span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;background:#a8a196}
+.key .k1::before{background:var(--gold)}
+.bar{display:grid;grid-template-columns:86px minmax(0,1fr) 34px;align-items:center;gap:10px;padding:7px 8px}
+.bar i{height:10px;border-radius:9px;background:var(--field);overflow:hidden}
+.bar u{display:block;height:100%;border-radius:9px;background:var(--gold)}
+.bar b{text-align:right;font:24px/1 var(--head);color:var(--gold)}
+.fin{padding:4px 14px 6px!important;scroll-margin-top:10px}
+.finrow{display:flex!important;align-items:center;gap:12px;width:100%;min-height:58px;padding:0;text-align:left}
+.finrow i{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--gold);color:var(--on-gold);font-style:normal;font-weight:700}
+.finrow span{flex:1}
+.finrow b{display:block;font:24px/1 var(--head);letter-spacing:.03em}
+.finrow small{font-size:14px;color:var(--soft);overflow-wrap:anywhere}
+.finrow svg{width:20px;flex:none;fill:none;stroke:var(--soft);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.fin .rest{min-height:46px;margin:2px 0 8px}
+.adv{margin:10px 0 6px;padding:10px 12px;border-radius:12px;background:#2a2312;font-size:15px;line-height:1.35}
+.adv b{display:block;font:27px/1 var(--head);color:var(--gold);letter-spacing:.03em;margin-bottom:3px}
+.hold{height:48px;border:1.5px solid var(--gold);border-radius:12px;padding:0;color:var(--gold);font-weight:600;font-variant-numeric:tabular-nums}
+.hold.on{background:var(--gold);color:var(--on-gold)}
+.rest.on{border-color:var(--gold);color:var(--gold)}
+.row{display:flex;justify-content:space-between;flex-wrap:wrap;margin-top:4px}
+.big{display:block;width:100%;min-height:56px;border-radius:14px;font-weight:600;font-size:17px;margin-top:14px}
+.main{background:var(--gold);color:var(--on-gold)}
+.ghost{border:1.5px solid var(--line)}
+.note{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:14px 0 0}
+.empty{padding:28px 0 8px}
+.empty h2{font:34px/1 var(--head)}
+.empty p{margin:8px 0 0}
+#view{padding-bottom:32px}
+nav{border-top:1px solid var(--line);background:var(--bg);padding-bottom:env(safe-area-inset-bottom,0)}
+nav .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;column-gap:8px}
+nav button{min-height:56px;padding:0;font-weight:600;color:var(--soft)}
+nav #go{grid-column:2/4}
+nav #finish{grid-column:1/3}
+nav #finish,nav #go{min-height:52px;margin:8px 0;color:var(--on-gold);font-size:17px}
+nav button[aria-current=page]{color:var(--gold);box-shadow:inset 0 2px var(--gold);border-radius:0}
+#status{font-size:14px;color:var(--soft);text-align:right;line-height:1.2}
+nav:not(.busy) #status{display:none}
+nav:not(.busy) #status.bad{display:block;grid-column:1/-1;text-align:center;padding-bottom:10px}
+#status.bad{color:var(--red);font-weight:600}
+.logrow{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:64px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:0 16px;margin-top:14px;text-align:left}
+.logrow b{font-weight:600;font-size:18px}
+.logrow .small{color:var(--gold);flex:none}
+#sclose{position:sticky;bottom:0;margin-top:20px;box-shadow:0 0 0 20px var(--card)}
+#seen section+section{margin-top:28px;border-top:1px solid var(--line);padding-top:20px}
+#seen h3{font:26px/1.1 var(--head);color:var(--gold);margin:12px 0 4px}
+.did{border-top:1px solid var(--line);padding:14px 0;margin-top:14px}
+.did+.did{margin-top:0}
+.did small{color:var(--gold);font-size:14px}
+.did b{display:block;font-weight:600;font-size:18px;margin-bottom:6px}
+.did ol{list-style:none;margin:0;padding:0}
+.did li{display:flex;justify-content:space-between;gap:12px;padding:3px 0}
+.did li span{color:var(--soft)}
+dialog{border:1px solid var(--line);border-radius:20px;background:var(--card);color:var(--ink);width:min(480px,calc(100% - 24px));max-height:calc(100% - 24px);padding:20px;overflow-y:auto}
+dialog::backdrop{background:#000000c0}
+dialog h2{font:34px/1 var(--head)}
+label,legend{display:block;font-weight:600;font-size:15px;margin:14px 0 6px;padding:0}
+#fname,#fnote{width:100%;height:50px;border:1px solid var(--line);border-radius:12px;background:var(--field);padding:0 12px}
+::placeholder{color:var(--soft);opacity:1}
+fieldset{border:0;margin:0;padding:0}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:8px}
+.nums>div{display:contents}
+.nums input{width:100%;height:50px;border:0;border-radius:12px;background:var(--field);text-align:center;font-weight:600;font-size:18px}
+#ferr{color:var(--red);font-weight:600;margin:12px 0 0}
+#toast{position:fixed;left:50%;translate:-50% 0;bottom:calc(68px + env(safe-area-inset-bottom,0px));width:min(480px,calc(100% - 24px));background:#2b2721;border:1px solid var(--ring);border-radius:14px;padding:4px 6px 4px 16px;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:52px}
+#toast button{color:var(--gold);font-weight:600;padding:0 10px;flex:none}
+</style>
+</head>
+<body>
+<div id="live" hidden><div class="in">
+  <div class="liverow"><span id="livename"></span><span id="clock" role="timer" aria-label="Trainingstijd">0:00</span></div>
+  <div id="prog"><div><span>Sets klaar</span><span id="count"></span></div><i></i></div>
+</div></div>
+<main id="main">
+  <header id="head">
+    <div class="in">
+      <div class="top"><p>Mijn training</p><span id="date"></span></div>
+      <h1><span id="title1">Vandaag</span><span id="title2">Full body</span></h1>
+      <p id="week">Je weekdoel is 3 trainingen</p>
+    </div>
+  </header>
+  <div class="in" id="view"><div class="empty"><h2>Je oefeningen worden geladen</h2><p class="small" id="loadmsg">Een ogenblik.</p></div></div>
+</main>
+<nav aria-label="Onderdelen"><div class="in">
+  <button id="nav-train" data-nav="train">Trainen</button>
+  <button id="nav-hist" data-nav="hist">Geschiedenis</button>
+  <button id="nav-spier" data-nav="spier">Spieren</button>
+  <button id="finish" class="main" hidden>Training afronden</button>
+  <button id="planback" hidden>Terug</button>
+  <button id="go" class="main" hidden>Start training</button>
+  <div id="status" role="status"></div>
+</div></nav>
+
+<dialog id="dlg" aria-labelledby="dtitle">
+  <form id="form" novalidate>
+    <h2 id="dtitle">Oefening toevoegen</h2>
+    <label for="fname">Naam</label>
+    <input id="fname" maxlength="60" autocomplete="off" placeholder="Bijvoorbeeld squat">
+    <div class="nums">
+      <div id="fnums"><span><label for="fsets">Sets</label><input id="fsets" inputmode="numeric"></span>
+      <span><label for="freps">Herhalingen</label><input id="freps" inputmode="numeric"></span>
+      <span><label for="fkg">Gewicht (kg)</label><input id="fkg" inputmode="decimal" placeholder="kg"></span></div>
+      <span><label for="frest">Rust (seconden)</label><input id="frest" inputmode="numeric"></span>
+    </div>
+    <label for="fnote">Tip voor jezelf (mag leeg)</label>
+    <input id="fnote" maxlength="120" autocomplete="off" placeholder="Bijvoorbeeld rug recht houden">
+    <p id="ferr" role="alert" hidden></p>
+    <button class="big main" id="fsave">Bewaren</button>
+    <div id="fedit">
+      <button type="button" class="link" id="fdel" style="color:var(--red);padding:0;margin-top:8px">Oefening verwijderen</button>
+    </div>
+    <button type="button" class="big ghost" id="fcancel">Sluiten</button>
+  </form>
+</dialog>
+<dialog id="pick" aria-labelledby="ptitle">
+  <h2 id="ptitle">Kies een spiergroep</h2>
+  <p class="small" id="psub"></p>
+  <div id="plist"></div>
+  <div class="row"><button class="link" id="pback" style="padding:0">Terug</button><button class="link" id="pclear" style="padding:0">Overslaan</button><button class="link" id="pclose" style="padding-right:0">Sluiten</button></div>
+</dialog>
+<dialog id="seen" aria-labelledby="stitle">
+  <h2 id="stitle" tabindex="-1" autofocus style="outline:0"></h2>
+  <div id="slist"></div>
+  <button class="big main" id="sclose">Sluiten</button>
+</dialog>
+<div id="toast" role="status" hidden><span id="tmsg"></span><button id="tundo">Ongedaan maken</button></div>
+
+<script>
+// Alleen in de versie voor vrienden: bewaart alles op deze gsm, met een back-up in een bestand.
+// De app zelf praat met dezelfde functies als in de gewone versie (doc, collection, onSnapshot).
+{
+const KEY = 'mijn-training-gegevens', QUEUE = 'mijn-training-wachtrij', SAVED = 'mijn-training-backup';
+const COLLS = ['oefeningen', 'bezig', 'logboek'];
+const CATS = ['Borst', 'Rug', 'Schouders', 'Biceps', 'Triceps', 'Abs', 'Legs'];
+const h = v => String(v ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const read = () => {
+  let d = {};
+  try { d = JSON.parse(localStorage.getItem(KEY)) || {}; } catch {}
+  return Object.fromEntries(COLLS.map(c => [c, d[c] || {}]));
+};
+const write = d => {
+  try { localStorage.setItem(KEY, JSON.stringify(d)); } catch { throw {code: 'quota_exceeded'}; }
+};
+const listeners = [];
+let locked = false; // tijdens het terugzetten van een back-up mag niets anders meer bewaren
+const tell = ({c, fn}) => {
+  const all = Object.entries(read()[c]);
+  fn({empty: !all.length, metadata: {fromCache: false}, docs: all.map(([id, v]) => ({id, data: () => v}))});
+};
+const change = async (path, f) => {
+  if (locked) return new Promise(() => {});
+  const [c, id] = path.split('/'), d = read();
+  f(d[c], id);
+  write(d);
+};
+const db = {
+  doc: path => ({set: v => change(path, (m, id) => { m[id] = v; }), delete: () => change(path, (m, id) => { delete m[id]; })}),
+  collection: c => ({onSnapshot: fn => { const l = {c, fn}; listeners.push(l); queueMicrotask(() => tell(l)); }})
+};
+self.claude = {use: async name => name === 'db' ? db : null};
+addEventListener('storage', ev => { if (ev.key === KEY && !locked) listeners.forEach(tell); });
+try { navigator.storage?.persist?.().catch(() => {}); } catch {}
+
+// ---- Back-up ----
+// Wat nog in de wachtrij staat, hoort ook in de back-up.
+const everything = () => {
+  const d = read();
+  try {
+    for (const [path, v] of JSON.parse(localStorage.getItem(QUEUE) || '[]')) {
+      const [c, id] = path.split('/');
+      if (d[c]) v ? d[c][id] = v : delete d[c][id];
+    }
+  } catch {}
+  return d;
+};
+const today = () => { const d = new Date(), p = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`; };
+const dayText = s => new Date(s + 'T12:00').toLocaleDateString('nl-BE', {day: 'numeric', month: 'long', year: 'numeric'});
+let message = '';
+const say = text => { message = text; for (const e of document.querySelectorAll('#bmsg')) { e.textContent = text; e.hidden = !text; } };
+const saved = () => { try { localStorage.setItem(SAVED, today()); } catch {} say('Back-up gemaakt.'); drawDate(); };
+const dateLine = () => { let s; try { s = localStorage.getItem(SAVED); } catch {} return s ? `Laatste back-up: ${dayText(s)}.` : 'Je hebt nog geen back-up gemaakt.'; };
+const drawDate = () => { for (const e of document.querySelectorAll('#bdate')) e.textContent = dateLine(); };
+const backup = async () => {
+  const name = `mijn-training-${today()}.json`, text = JSON.stringify({app: 'mijn-training', versie: 1, datum: today(), gegevens: everything()});
+  const file = new File([text], name, {type: 'application/json'});
+  if (matchMedia('(pointer:coarse)').matches && navigator.canShare?.({files: [file]})) {
+    try { await navigator.share({files: [file]}); return saved(); }
+    catch (e) { if (e?.name === 'AbortError') return; }
+  }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(file);
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+  saved();
+};
+// Neemt uit een bestand alleen over wat de app kent, zodat een fout bestand niets kapotmaakt.
+const nr = (v, max = 1e15) => typeof v === 'number' && Number.isFinite(v) && v >= 0 && v <= max ? v : null;
+const txt = (v, max = 120) => typeof v === 'string' ? v.slice(0, max) : '';
+const okId = v => typeof v === 'string' && /^[\w-]{1,60}$/.test(v) && v !== '__proto__';
+const okDate = v => typeof v === 'string' && /^\d{4}-\d\d-\d\d$/.test(v);
+const list = v => Array.isArray(v) ? v.slice(0, 100) : [];
+const cat = v => CATS.includes(v) ? v : null;
+const cleanSet = s => nr(s?.sec, 999) != null ? {sec: nr(s.sec, 999)} : {kg: nr(s?.kg, 999), reps: nr(s?.reps, 999)};
+const cleanItems = v => list(v).filter(x => okId(x?.id) && cat(x.cat)).map(x => ({cat: x.cat, id: x.id, done: list(x.done).map(Boolean), ...(x.old ? {old: true} : {}), ...(x.extra ? {extra: true} : {})}));
+const cleanAdvice = a => Object.fromEntries(Object.entries(a && typeof a === 'object' ? a : {}).filter(([id, x]) => okId(id) && nr(x?.kg, 999) != null).map(([id, x]) => [id, {kg: x.kg, why: txt(x.why, 200)}]));
+const cleanSession = s => ({start: nr(s?.start), last: nr(s?.last), date: okDate(s?.date) ? s.date : today(), nr: nr(s?.nr, 99) || 1, items: cleanItems(s?.items), ...(okId(s?.recent) ? {recent: s.recent} : {}), ...(s?.advice ? {advice: cleanAdvice(s.advice)} : {})});
+const clean = file => {
+  const g = file?.gegevens;
+  if (file?.app !== 'mijn-training' || !g || typeof g !== 'object') return null;
+  const out = {oefeningen: {}, bezig: {}, logboek: {}}, all = c => Object.entries(g[c] && typeof g[c] === 'object' ? g[c] : {}).filter(([id, v]) => okId(id) && v && typeof v === 'object');
+  for (const [id, e] of all('oefeningen')) {
+    const sets = list(e.sets).slice(0, 20).map(cleanSet);
+    if (txt(e.name) && sets.length) out.oefeningen[id] = {name: txt(e.name, 60), note: txt(e.note), rest: nr(e.rest, 900) || 90, sets, cat: cat(e.cat)};
+  }
+  for (const [id, s] of all('bezig')) {
+    if (id === 'nu' && nr(s.start)) out.bezig.nu = cleanSession(s);
+    else if (/^plan[1-3]$/.test(id)) { const {items, advice} = cleanSession(s); out.bezig[id] = {items, ...(advice ? {advice} : {})}; }
+  }
+  for (const [id, l] of all('logboek')) if (okDate(l.date)) {
+    out.logboek[id] = {date: l.date, at: nr(l.at) || 0, day: nr(l.day, 99) || 1, start: nr(l.start), dur: nr(l.dur, 1e6) || 0, cut: !!l.cut,
+      items: list(l.items).filter(x => okId(x?.id)).map(x => ({id: x.id, cat: cat(x.cat), name: txt(x.name, 60), sets: list(x.sets).map(cleanSet)})),
+      session: l.session ? cleanSession(l.session) : null};
+  }
+  return out;
+};
+const picker = Object.assign(document.createElement('input'), {type: 'file', accept: '.json,application/json', hidden: true, id: 'bfile'});
+const ask = document.createElement('dialog');
+ask.setAttribute('aria-labelledby', 'btitle');
+ask.innerHTML = '<h2 id="btitle">Back-up terugzetten</h2><p id="btext"></p><button class="big main" id="byes">Terugzetten</button><button class="big ghost" id="bno">Annuleren</button>';
+document.body.append(picker, ask);
+let incoming = null;
+picker.onchange = async () => {
+  const f = picker.files[0];
+  picker.value = '';
+  if (!f) return;
+  try { incoming = f.size < 2e7 ? clean(JSON.parse(await f.text())) : null; } catch { incoming = null; }
+  if (!incoming) return say('Dit bestand is geen back-up van deze app. Kies een bestand dat begint met mijn-training.');
+  const count = d => { const n = Object.keys(d.logboek).length; return n === 1 ? '1 training' : `${n} trainingen`; };
+  ask.querySelector('#btext').textContent = `In dit bestand: ${count(incoming)}. Nu op deze gsm: ${count(everything())}. Wat nu op deze gsm staat, wordt vervangen.`;
+  ask.showModal();
+};
+ask.querySelector('#bno').onclick = () => ask.close();
+ask.querySelector('#byes').onclick = () => {
+  if (!incoming) return;
+  try { write(incoming); } catch { ask.close(); return say('Terugzetten lukte niet: er is te weinig plaats op deze gsm. Er is niets veranderd.'); }
+  locked = true;
+  try { localStorage.removeItem(QUEUE); } catch {}
+  location.reload();
+};
+document.addEventListener('click', ev => {
+  if (ev.target.closest('#bmake')) backup();
+  else if (ev.target.closest('#bload')) { say(''); picker.click(); }
+  else if (ev.target.closest('#install')) installer?.prompt();
+});
+
+// ---- Kaarten in de app ----
+let installer = null;
+addEventListener('beforeinstallprompt', ev => { ev.preventDefault(); installer = ev; const b = document.getElementById('install'); if (b) b.hidden = false; });
+const installed = () => navigator.standalone === true || matchMedia('(display-mode:standalone)').matches;
+self.vriend = {
+  backup: () => `<div class="note" style="margin-top:28px"><h2 class="sub" style="padding:0">Back-up</h2>
+    <p class="small">Je trainingen staan alleen op deze gsm. Bewaar af en toe een back-up, bijvoorbeeld in Bestanden of in een mail aan jezelf.</p>
+    <p class="small" id="bdate">${h(dateLine())}</p>
+    <button class="big main" id="bmake">Back-up maken</button><button class="big ghost" id="bload">Back-up terugzetten</button>
+    <p class="small" id="bmsg" role="status" style="margin-top:12px;color:var(--gold)"${message ? '' : ' hidden'}>${h(message)}</p></div>`,
+  install: () => {
+    if (installed() || !matchMedia('(pointer:coarse)').matches) return '';
+    const apple = /iPhone|iPad|Macintosh/.test(navigator.userAgent);
+    return `<div class="note"><b>Zet de app eerst op je beginscherm</b><p class="small">${apple ? 'Open deze pagina in Safari, tik op het deelicoon en kies Zet op beginscherm. Open de app daarna altijd via dat icoon: wat je hier in de browser invult, staat daar niet in.' : 'Kies in het menu van je browser voor App installeren of Toevoegen aan startscherm. Dan opent ze ook zonder internet.'}</p>
+      ${apple ? '' : `<button class="big ghost" id="install"${installer ? '' : ' hidden'}>App installeren</button>`}</div>`;
+  }
+};
+if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const clone = v => JSON.parse(JSON.stringify(v));
+const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+const pad = n => String(n).padStart(2, '0');
+const iso = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const fromIso = s => { const [y, m, d] = String(s).split('-').map(Number); return new Date(y, m - 1, d); };
+const nice = s => fromIso(s).toLocaleDateString('nl-BE', {weekday: 'long', day: 'numeric', month: 'long'});
+const kgText = n => n == null ? '' : String(n).replace('.', ',');
+const setText = s => s.sec != null ? `${s.sec} sec` : s.kg == null ? `${s.reps ?? 0} keer` : `${kgText(s.kg)} kg × ${s.reps ?? 0}`;
+// Leest "42,5" of "42.5"; leeg wordt null, onzin wordt undefined.
+const num = (text, max, whole) => {
+  const t = String(text).trim().replace(',', '.');
+  if (!t) return null;
+  const n = Number(t);
+  if (!Number.isFinite(n) || n < 0 || n > max) return undefined;
+  return whole ? Math.round(n) : Math.round(n * 100) / 100;
+};
+
+// ---- Bewaren ----
+// server: wat online staat. pending: wijzigingen die nog verstuurd moeten worden.
+// pending staat ook op het toestel, zodat slecht bereik in de gym niets kost.
+const COLLS = ['oefeningen', 'bezig', 'logboek'];
+const server = Object.fromEntries(COLLS.map(c => [c, new Map()]));
+const loaded = new Set();
+const KEY = 'mijn-training-wachtrij';
+let pending = new Map(), db = null, busy = false, timer = 0, wait = 2000, dead = false;
+try { pending = new Map(JSON.parse(localStorage.getItem(KEY) || '[]')); } catch {}
+
+const keep = () => { try { localStorage.setItem(KEY, JSON.stringify([...pending])); } catch {} };
+const docs = coll => {
+  const m = new Map(server[coll]);
+  for (const [path, data] of pending) {
+    const [c, id] = path.split('/');
+    if (c === coll) data ? m.set(id, data) : m.delete(id);
+  }
+  return m;
+};
+const status = (text, bad) => { $('status').textContent = text; $('status').className = bad ? 'bad' : ''; };
+const save = (path, data) => {
+  pending.set(path, data ? clone(data) : null);
+  keep();
+  if (!dead) status('Bewaren…');
+  clearTimeout(timer);
+  timer = setTimeout(flush, 500);
+};
+async function flush() {
+  if (busy || !db || dead) return;
+  busy = true;
+  clearTimeout(timer);
+  while (pending.size) {
+    const [path, data] = pending.entries().next().value;
+    const [coll, id] = path.split('/');
+    try {
+      data ? await db.doc(path).set(data) : await db.doc(path).delete();
+      data ? server[coll].set(id, data) : server[coll].delete(id);
+      if (pending.get(path) === data) pending.delete(path);
+      keep();
+      wait = 2000;
+    } catch (e) {
+      busy = false;
+      if (['quota_exceeded', 'invalid_argument', 'revoked', 'not_granted', 'capability_disabled'].includes(e?.code)) {
+        status('Niet bewaard. Open de app opnieuw.', true);
+      } else {
+        status('Wacht op internet', true);
+        timer = setTimeout(flush, wait);
+        wait = Math.min(wait * 2, 60000);
+      }
+      return;
+    }
+  }
+  busy = false;
+  status('Bewaard');
+}
+addEventListener('online', () => flush());
+document.addEventListener('visibilitychange', () => flush());
+
+// ---- Gegevens ----
+// bezig/nu is de lopende training: {start, last, date, nr, items: [{cat, id, done: [..], old}]}.
+// old: gewisseld nadat er al sets klaar waren; die sets tellen mee in het logboek.
+let view = 'train', editId = null, doneId = null, lastSig = '';
+const logs = () => [...docs('logboek')].map(([id, l]) => ({id, ...l}))
+  .sort((a, b) => a.date < b.date ? 1 : a.date > b.date ? -1 : (b.at || 0) - (a.at || 0));
+// bezig/plan1, plan2 en plan3 zijn klaargezette trainingen: zelfde vorm, zonder tijd en vinkjes.
+// planNr is de training die open staat om klaar te zetten. Een lopende training gaat altijd voor.
+let planNr = null;
+const running = () => docs('bezig').get('nu');
+const planOfDay = nr => clone(docs('bezig').get('plan' + nr) ?? {items: []});
+const session = () => running() ? clone(running()) : planNr ? {...planOfDay(planNr), nr: planNr, plan: true} : null;
+const here = () => running() ? 'bezig/nu' : 'bezig/plan' + planNr;
+const planned = nr => planOfDay(nr).items.filter(it => !it.old && getEx(it.id));
+const getEx = id => clone(docs('oefeningen').get(id) ?? null);
+const weekStart = () => { const d = new Date(); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return iso(d); };
+const weekLogs = () => logs().filter(l => l.date >= weekStart()).reverse();
+// Welke training van de week is al gedaan? Plaats 0 is full body 1.
+const weekSlots = () => {
+  const slots = [], rest = [];
+  for (const l of weekLogs()) l.day >= 1 && !slots[l.day - 1] ? slots[l.day - 1] = l : rest.push(l);
+  for (const l of rest) { let i = 0; while (slots[i]) i++; slots[i] = l; }
+  return slots;
+};
+const nextNr = () => { const s = weekSlots(); let i = 0; while (s[i]) i++; return i + 1; };
+const doneSets = it => {
+  const e = getEx(it.id), sets = (e?.sets || []).filter((_, i) => it.done[i]);
+  return timed(e?.name) ? sets.map(s => ({sec: secOf(s)})) : sets;
+};
+const hms = sec => { const h = Math.floor(sec / 3600), m = Math.floor(sec / 60) % 60; return (h ? h + ':' + pad(m) : m) + ':' + pad(sec % 60); };
+const long = sec => sec < 60 ? `${sec} sec` : sec < 3600 ? `${Math.round(sec / 60)} min` : `${Math.floor(sec / 3600)} u ${Math.floor(sec / 60) % 60} min`;
+const setsText = n => n === 1 ? '1 set' : `${n} sets`;
+
+// FAV staat bovenaan in de lijst, MORE is de rest.
+const FAV = {
+  Borst: ['Barbell bench press', 'Incline dumbbell press', 'Chest fly (machine)', 'Dumbbell press'],
+  Rug: ['Barbell bent over row', 'Single dumbbell row', 'Lat pulldown', 'Cable seated row'],
+  Schouders: ['Military press', 'Dumbbell shoulder press', 'Dumbbell lateral raise', 'Dumbbell Arnold raise'],
+  Biceps: ['Chin up', 'Preacher curl', 'Hammer curl', 'Cable curl', 'Barbell curl'],
+  Triceps: ['Overhead tricep extension', 'Tricep cable pushdown', 'Dips', 'EZ bar skullcrusher'],
+  Abs: ['Plank', 'Crunch machine'],
+  Legs: ['Leg press', 'Leg extension']};
+const MORE = {
+  Borst: ['Schuin bankdrukken met barbell', 'Chest press machine', 'Cable fly', 'Fly met dumbbells', 'Push-ups', 'Dips voor borst'],
+  Rug: ['Lat pulldown smalle greep', 'Pull-ups', 'Roeien op machine', 'T-bar row', 'Deadlift', 'Back extension'],
+  Schouders: ['Schouderdrukken', 'Schouderdrukken machine', 'Zijwaarts heffen met kabel', 'Voorwaarts heffen', 'Reverse fly', 'Face pull', 'Shrugs'],
+  Biceps: ['Biceps curl met dumbbells', 'Biceps curl met EZ-stang', 'Schuine dumbbell curl', 'Concentratiecurl'],
+  Triceps: ['Triceps pushdown met touw', 'Bankdrukken smalle greep', 'Triceps kickback'],
+  Abs: ['Crunch', 'Kabel crunch', 'Zijwaartse plank', 'Benen heffen hangend', 'Benen heffen liggend', 'Russian twist', 'Ab wheel', 'Bicycle crunch', 'Dead bug'],
+  Legs: ['Squat', 'Front squat', 'Goblet squat', 'Hack squat', 'Lunges', 'Bulgaarse split squat', 'Leg curl', 'Roemeense deadlift', 'Hip thrust', 'Kuiten heffen']};
+const LIB = Object.fromEntries(Object.keys(FAV).map(c => [c, [...FAV[c], ...MORE[c]]]));
+// Standaard per spiergroep. range is het doel in herhalingen; de vakjes starten op reps.
+const PLAN = {Borst: {sets: 4, reps: 8, range: '8-10'}, Rug: {sets: 4, reps: 8, range: '8-10'}};
+const planOf = c => PLAN[c] || {sets: 3, reps: 10, range: '10-12'};
+// Planken gaan op tijd: elke set heeft seconden in plaats van gewicht en herhalingen.
+const timed = name => /plank/i.test(name || '');
+const secOf = s => s.sec ?? 30;
+const CATS = Object.keys(LIB);
+const same = (a, b) => a.trim().toLowerCase() === b.trim().toLowerCase();
+const catOf = name => CATS.find(c => LIB[c].some(x => same(x, name)));
+const findEx = name => [...docs('oefeningen')].find(([, e]) => same(e.name, name));
+
+// ---- Aanbevolen gewicht ----
+// Per set van de vorige keer: schat het gewicht waarmee het laagste aantal herhalingen net lukt
+// (Epley: maximum = kg × (1 + herhalingen / 30)). Het advies is het gemiddelde over de sets.
+const lastTime = id => logs().flatMap(l => l.items || []).find(x => x.id === id);
+const advise = (id, c) => {
+  const all = (lastTime(id)?.sets || []).filter(s => s.kg > 0 && s.reps > 0);
+  if (!all.length) return null;
+  const heavy = Math.max(...all.map(s => s.kg)), sets = all.filter(s => s.kg >= heavy * .7); // zonder opwarmsets
+  const mean = f => sets.reduce((n, s) => n + f(s), 0) / sets.length;
+  const lo = planOf(c).reps, hi = +planOf(c).range.split('-')[1], avgKg = mean(s => s.kg), reps = mean(s => s.reps);
+  const step = avgKg < 20 ? 1 : 2.5, was = sets.every(s => s.kg === heavy) ? heavy : Math.round(avgKg / step) * step;
+  let kg = Math.round(mean(s => s.kg * (1 + s.reps / 30)) / (1 + lo / 30) / step) * step;
+  if (reps >= hi) kg = Math.max(kg, Math.floor(was / step) * step + step);
+  else if (reps >= lo) kg = Math.max(kg, was);
+  else kg = Math.min(kg, was);
+  kg = Math.max(step, Math.min(kg, Math.max(was + step, Math.floor(was * 1.2 / step) * step))); // nooit een te grote sprong
+  kg = Math.round(kg * 100) / 100;
+  const avg = kgText(Math.round(reps * 10) / 10);
+  const why = kg > was ? `Je haalde gemiddeld ${avg} herhalingen, dus het mag zwaarder` : kg < was ? `Je haalde gemiddeld ${avg} herhalingen, dus iets lichter om de ${lo} te halen` : `Zelfde gewicht, probeer meer herhalingen dan gemiddeld ${avg}`;
+  return {kg, why, from: logs().find(l => (l.items || []).some(x => x.id === id)).id};
+};
+
+// ---- Tekenen ----
+const CLOCK = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14" r="8"/><path d="M12 14V9.5M9.5 2.5h5M12 2.5V6"/></svg>';
+const goal = (e, c) => {
+  if (!timed(e.name)) return `${e.sets.length}×${planOf(c).range}`;
+  const s = e.sets.map(secOf), lo = Math.min(...s), hi = Math.max(...s);
+  return `${s.length}×${lo === hi ? lo : lo + '-' + hi} sec`;
+};
+const drawProgress = () => {
+  const s = session();
+  if (!s) return;
+  const items = s.items.filter(it => getEx(it.id)), done = items.reduce((n, it) => n + doneSets(it).length, 0);
+  const all = items.reduce((n, it) => n + (it.old ? doneSets(it).length : getEx(it.id).sets.length), 0);
+  $('count').innerHTML = `<b>${done}</b> / ${all}`;
+  $('prog').style.setProperty('--p', (all ? done / all * 100 : 0) + '%');
+};
+
+// ---- Trainingstijd en rustklok ----
+let rest = null, audio = null, hold = null;
+// Geluid mag op een gsm pas na een tik, dus dit hoort in de klik zelf.
+const arm = () => { try { audio ??= new AudioContext(); audio.resume(); } catch {} };
+const heldSec = () => Math.floor((Date.now() - hold.start) / 1000);
+const drawHold = () => {
+  for (const b of document.querySelectorAll('.hold')) {
+    const on = hold?.id === b.closest('article').dataset.id && hold.i === +b.closest('.set').dataset.i;
+    const text = on ? 'Stop ' + hms(heldSec()) : 'Start';
+    b.classList.toggle('on', on);
+    if (b.textContent !== text) b.textContent = text;
+  }
+};
+// Stopt de planktimer, bewaart de gehaalde tijd en vinkt de set af.
+const stopHold = () => {
+  if (!hold) return;
+  const {id, i} = hold, sec = heldSec(), e = getEx(id), s = session(), it = s?.items.find(x => x.id === id && !x.old);
+  hold = null;
+  if (!sec || !it || !e?.sets[i]) return;
+  e.sets[i].sec = Math.min(999, sec);
+  it.done = Array.from({length: Math.max(it.done.length, i + 1)}, (_, k) => k === i || !!it.done[k]);
+  s.last = Date.now();
+  s.recent = id;
+  save('oefeningen/' + id, e);
+  save(here(), s);
+  if (allDone(e, it.done)) collapse(s.items.indexOf(it), id);
+};
+const drawClock = () => {
+  const s = docs('bezig').get('nu');
+  if (!s) return;
+  const text = hms(Math.max(0, Math.floor((Date.now() - s.start) / 1000)));
+  if ($('clock').textContent !== text) $('clock').textContent = text;
+};
+const drawRest = () => {
+  for (const b of document.querySelectorAll('.rest')) {
+    const on = rest?.id === b.closest('article').dataset.id, left = on ? Math.max(0, Math.ceil((rest.end - Date.now()) / 1000)) : 0;
+    const text = on ? `Nog ${hms(left)}, tik om te stoppen` : `Rust ${b.dataset.sec} sec`;
+    b.classList.toggle('on', on);
+    if (b.lastElementChild.textContent !== text) b.lastElementChild.textContent = text;
+  }
+};
+const beep = () => {
+  try { navigator.vibrate?.([200, 100, 200]); } catch {}
+  if (!audio) return;
+  for (const at of [0, .3, .6]) {
+    const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + at;
+    o.frequency.value = 880; g.gain.setValueAtTime(.25, t); g.gain.exponentialRampToValueAtTime(.001, t + .22);
+    o.connect(g).connect(audio.destination); o.start(t); o.stop(t + .24);
+  }
+};
+setInterval(() => {
+  drawClock();
+  if (hold) {
+    if (!hold.beeped && heldSec() >= hold.goal) { hold.beeped = true; beep(); }
+    drawHold();
+  }
+  if (!rest) return;
+  if (Date.now() >= rest.end) { rest = null; beep(); toast('Rust voorbij, volgende set'); }
+  drawRest();
+}, 250);
+const stepper = (e, i, field, value, label) => {
+  const unit = {kg: 'gewicht', reps: 'herhalingen', sec: 'seconden'}[field];
+  return `<div class="step"><button data-step="-1" data-f="${field}" aria-label="Minder ${unit}, set ${i + 1}">−</button>`
+    + `<input id="i-${esc(e.id)}-${i}-${field}" data-f="${field}" inputmode="${field === 'kg' ? 'decimal' : 'numeric'}" value="${esc(value)}" placeholder="${label}" autocomplete="off" aria-label="${unit} ${esc(e.name)}, set ${i + 1}">`
+    + `<button data-step="1" data-f="${field}" aria-label="Meer ${unit}, set ${i + 1}">+</button></div>`;
+};
+const drawHome = () => {
+  const slots = weekSlots(), next = nextNr();
+  return self.vriend.install() + `<button class="big main" id="start">${next > 3 ? 'Start extra training' : 'Start training'}</button>`
+    + Array.from({length: Math.max(3, slots.length)}, (_, i) => {
+      const l = slots[i], nr = i + 1, n = l ? 0 : planned(nr).length;
+      if (l) return `<button class="wk ok" data-seen="${esc(l.date)}"><b>Full body ${nr}</b><span>✓ afgerond${l.dur ? ', ' + long(l.dur) : ''}</span></button>`;
+      return `<button class="wk" id="plan${nr}" data-plan="${nr}"><b>Full body ${nr}</b><span>${nr === next ? 'nu aan de beurt' : 'later deze week'}<small>${n ? `✓ ${n === 1 ? '1 oefening' : n + ' oefeningen'} klaargezet` : 'tik om klaar te zetten'}</small></span></button>`;
+    }).join('');
+};
+const DOWN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>';
+// Klare oefeningen zijn klein; opened houdt bij welke je zelf weer opende.
+const opened = new Set();
+const allDone = (e, done) => e.sets.every((_, i) => done[i]);
+// Na de laatste set: klap dicht en schuif zo dat de volgende oefening in beeld komt.
+const collapse = (n, id) => {
+  opened.delete(id);
+  draw(true);
+  document.querySelector(`article[data-n="${n}"]`)?.scrollIntoView({block: 'start', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'});
+};
+const drawSession = s => {
+  const section = (c, extra) => {
+    const mine = s.items.map((it, n) => ({...it, n, e: getEx(it.id) && {...getEx(it.id), id: it.id}})).filter(x => (extra ? x.extra : !x.extra && x.cat === c) && x.e), now = mine.filter(x => !x.old);
+    const was = mine.filter(x => x.old).map(x => `<p class="small">Ook gedaan: ${esc(x.e.name)}, ${setsText(doneSets(x).length)}</p>`).join('');
+    if (!now.length && extra) return was;
+    if (!now.length) return `<button class="slot" data-cat="${c}"><span><h2>${c}</h2><small>Kies je oefening</small>${was}</span>${DOWN}</button>`;
+    return now.map(({n, e, done, cat: c}, k) => {
+      const p = lastTime(e.id), a = s.advice?.[e.id];
+      const rust = `<button class="rest" data-rest data-sec="${esc(e.rest || 90)}">${CLOCK}<span></span></button>`, fin = !s.plan && allDone(e, done);
+      if (fin && !opened.has(e.id)) return `<article class="fin" data-id="${esc(e.id)}" data-n="${n}"><button class="finrow" data-open aria-expanded="false"><i aria-hidden="true">✓</i><span><b>${c}</b><small>${esc(e.name)}, ${setsText(e.sets.length)} klaar</small></span>${DOWN}</button>${s.recent === e.id ? rust : ''}</article>`;
+      return `<article data-id="${esc(e.id)}" data-n="${n}"><div><h2 class="cat">${c}</h2><span class="goal">${goal(e, c)}</span></div>
+      <p class="name"><button class="swap" data-swap aria-label="${esc(e.name)}, kies een andere oefening">${esc(e.name)}${DOWN}</button></p>
+      ${e.note ? `<p class="tip">${esc(e.note)}</p>` : ''}${k ? '' : was}
+      ${a ? `<p class="adv"><b>Advies ${kgText(a.kg)} kg</b>${esc(a.why)}</p>` : ''}
+      <p class="small">${p ? 'Vorige keer: ' + esc(p.sets.map(setText).join(', ')) : 'Nog niet eerder gedaan'}</p>
+      <div class="set heads"><span>${s.plan ? 'set' : 'klaar'}</span>${timed(e.name) ? `<span>seconden</span>${s.plan ? '' : '<span>timer</span>'}` : '<span>kg</span><span>herhalingen</span>'}</div>
+      ${e.sets.map((x, i) => `<div class="set" data-i="${i}">${s.plan ? `<span class="tick">${i + 1}</span>` : `<button class="tick" aria-pressed="${!!done[i]}" aria-label="Set ${i + 1} klaar">${i + 1}</button>`}${timed(e.name) ? stepper(e, i, 'sec', secOf(x), '0') + (s.plan ? '' : `<button class="hold" data-hold aria-label="Timer set ${i + 1}">Start</button>`) : stepper(e, i, 'kg', kgText(x.kg), 'kg') + stepper(e, i, 'reps', x.reps ?? '', '0')}</div>`).join('')}
+      ${s.plan ? '' : rust}
+      <div class="row"><button class="link" data-more style="padding-left:0">Set erbij</button>${e.sets.length > 1 ? '<button class="link" data-less>Set weg</button>' : ''}<button class="link" data-edit style="padding-right:0" aria-label="${esc(e.name)} aanpassen">Aanpassen</button></div>
+      ${fin ? '<button class="big ghost" data-shut style="margin:4px 0 8px">Kleiner maken</button>' : ''}
+      ${k === now.length - 1 && !extra ? `<button class="link" data-cat="${c}" style="padding:0">Nog een oefening voor ${c.toLowerCase()}</button>` : ''}</article>`;
+    }).join('');
+  };
+  return (s.plan ? '<p class="note">De timer loopt nog niet. Zet je oefeningen klaar en tik op Start training als je begint.</p>' : '')
+    + CATS.map(c => section(c)).join('') + section(null, true)
+    + '<button class="big ghost" id="extra">Extra oefening toevoegen</button>' + (s.plan ? '' : '<button class="link" id="quit" style="display:block;margin:20px auto 0;color:var(--red)">Stoppen zonder bewaren</button>');
+};
+const drawDone = l => {
+  const n = l.items.reduce((s, x) => s + x.sets.length, 0);
+  return `<div class="empty done"><h2>Full body ${esc(l.day)} is klaar</h2><p class="time">${hms(l.dur || 0)}</p><p>getraind, met ${l.items.length === 1 ? '1 oefening' : l.items.length + ' oefeningen'} en ${setsText(n)}.</p>
+    ${l.cut ? '<p class="small">De tijd is geteld tot je laatste afgevinkte set, omdat de timer daarna nog lang doorliep.</p>' : ''}
+    <button class="big main" id="ok">Klaar</button><button class="big ghost" id="resume">Toch verder trainen</button></div>`;
+};
+// Kalender: calMonth is de getoonde maand als "2026-12".
+let calMonth = null;
+const monthOf = d => iso(d).slice(0, 7);
+const shiftMonth = by => { const [y, m] = (calMonth || monthOf(new Date())).split('-').map(Number); return monthOf(new Date(y, m - 1 + by, 1)); };
+const drawHist = () => {
+  const all = logs(), now = new Date(), today = iso(now), cur = calMonth || monthOf(now), [y, m] = cur.split('-').map(Number);
+  const inMonth = all.filter(l => l.date.startsWith(cur)), days = new Set(inMonth.map(l => l.date));
+  const card = (label, list) => {
+    const sec = list.reduce((n, l) => n + (l.dur || 0), 0);
+    return `<div><span>${label}</span><b>${list.length}</b><span>${list.length === 1 ? 'training' : 'trainingen'}</span><small>${sec ? long(sec) : '0 min'}</small></div>`;
+  };
+  const first = new Date(y, m - 1, 1), gap = (first.getDay() + 6) % 7, count = new Date(y, m, 0).getDate();
+  const name = first.toLocaleDateString('nl-BE', {month: 'long', year: 'numeric'});
+  const cells = Array.from({length: count}, (_, i) => {
+    const date = `${cur}-${pad(i + 1)}`, on = days.has(date), cls = [on && 'on', date === today && 'today'].filter(Boolean).join(' ');
+    const pos = i ? '' : ` style="grid-column:${gap + 1}"`;
+    return on ? `<button id="d${date}" data-date="${date}" class="${cls}"${pos} aria-haspopup="dialog" aria-label="${esc(nice(date))}, getraind">${i + 1}</button>` : `<span class="${cls}"${pos}>${i + 1}</span>`;
+  }).join('');
+  return `<div class="stats">${card(cur === monthOf(now) ? 'Deze maand' : esc(name), inMonth)}${card('Totaal', all)}</div>
+    <div class="cal"><div class="calhead"><button id="calprev" data-mon="-1" aria-label="Vorige maand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h2 aria-live="polite">${esc(name)}</h2><button id="calnext" data-mon="1" aria-label="Volgende maand"${cur >= monthOf(now) ? ' disabled' : ''}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    <div class="grid">${['ma', 'di', 'wo', 'do', 'vr', 'za', 'zo'].map(d => `<i>${d}</i>`).join('')}${cells}</div></div>
+    ${inMonth.length ? '' : `<p class="small" style="margin-top:16px">${all.length ? 'Geen trainingen in deze maand.' : 'Nog geen trainingen. Rond er een af en die dag krijgt hier een gouden stip.'}</p>`}`
+    + inMonth.map(l => `<button class="logrow" id="l${esc(l.id)}" data-log="${esc(l.id)}" aria-haspopup="dialog"><b>${esc(nice(l.date))}</b><span class="small">${l.dur ? long(l.dur) : 'Full body ' + esc(l.day)}</span></button>`).join('') + self.vriend.backup();
+};
+// Pop-up met wat je toen deed. Trainde je die dag twee keer, dan staan beide trainingen erin.
+const openSeen = list => {
+  if (!list.length) return;
+  $('stitle').textContent = nice(list[0].date);
+  $('slist').innerHTML = list.map(l => {
+    const items = l.items || [], n = items.reduce((k, x) => k + x.sets.length, 0);
+    return `<section><h3>Full body ${esc(l.day)}</h3>
+    <p class="small">${l.start ? 'Gestart om ' + new Date(l.start).toLocaleTimeString('nl-BE', {hour: '2-digit', minute: '2-digit'}) + (l.dur ? ', ' + long(l.dur) + ' getraind' : '') : l.dur ? long(l.dur) + ' getraind' : ''}</p>
+    <p class="small">${items.length === 1 ? '1 oefening' : items.length + ' oefeningen'}, ${setsText(n)}</p>
+    ${items.map(x => `<div class="did"><small>${esc(x.cat || catOf(x.name) || '')}</small><b>${esc(x.name)}</b><ol>${x.sets.map((s, i) => `<li><span>Set ${i + 1}</span>${esc(setText(s))}</li>`).join('')}</ol></div>`).join('')}
+    <button class="link" data-dellog="${esc(l.id)}" style="color:var(--red);padding:0">Training verwijderen</button></section>`;
+  }).join('');
+  $('seen').showModal();
+  $('seen').scrollTop = 0;
+};
+// ---- Spieren ----
+// Vormen van de spieren op de tekening (eigen tekening, 500 × 580).
+const SHAPES = {"borst": "M122 120C119.3 113.2 111.6 114 105 113C98.4 112 89 112.1 83 114C77 115.9 72.2 119.2 70 124C67.8 128.8 68 136.6 70 142C72 147.4 76.4 152.9 82 156C87.6 159.1 96.4 160.5 103 160C109.6 159.5 117.8 159.8 121 153C124.2 146.2 124.7 126.8 122 120ZM128 120C130.7 113.2 138.4 114 145 113C151.6 112 161.1 112.1 167 114C172.9 115.9 177.8 119.2 180 124C182.2 128.8 182 136.6 180 142C178 147.4 173.6 152.9 168 156C162.4 159.1 153.6 160.5 147 160C140.4 159.5 132.2 159.8 129 153C125.8 146.2 125.3 126.8 128 120Z", "schouder": "M77 110C76.5 106.8 66.8 108.6 62 111C57.2 113.4 52.1 118.4 49 124C45.9 129.6 44.3 138.4 44 144C43.7 149.6 44.5 156.2 47 157C49.5 157.8 55.9 153.6 59 149C62.1 144.4 61.9 136.6 65 130C68.1 123.4 77.5 113.2 77 110ZM173 110C173.5 106.8 183.2 108.6 188 111C192.8 113.4 197.9 118.4 201 124C204.1 129.6 205.7 138.4 206 144C206.3 149.6 205.6 156.2 203 157C200.4 157.8 194.1 153.6 191 149C187.9 144.4 188.1 136.6 185 130C181.9 123.4 172.5 113.2 173 110Z", "biceps": "M63 153C60.8 151 52.7 157.4 49 162C45.3 166.6 42.7 174.9 41 180C39.3 185.1 38.3 188.8 39 192C39.7 195.2 42.5 199.3 45 199C47.5 198.7 51.1 194.2 54 190C56.9 185.8 60.5 180.3 62 174C63.5 167.7 65.2 155 63 153ZM187 153C189.2 151 197.3 157.4 201 162C204.7 166.6 207.3 174.9 209 180C210.7 185.1 211.7 188.8 211 192C210.3 195.2 207.6 199.3 205 199C202.4 198.7 198.9 194.2 196 190C193.1 185.8 189.5 180.3 188 174C186.5 167.7 184.8 155 187 153Z", "buik": "M122 166C118.9 162.6 107.6 163.5 104 165C100.4 166.5 101 171.6 101 175C101 178.4 100.4 183.3 104 185C107.6 186.7 118.9 188.2 122 185C125.1 181.8 125.1 169.4 122 166ZM128 166C131.1 162.6 142.4 163.5 146 165C149.6 166.5 149 171.6 149 175C149 178.4 149.6 183.3 146 185C142.4 186.7 131.1 188.2 128 185C124.9 181.8 124.9 169.4 128 166ZM122 189C118.9 185.6 107.6 186.5 104 188C100.4 189.5 101 194.6 101 198C101 201.4 100.4 206.3 104 208C107.6 209.7 118.9 211.2 122 208C125.1 204.8 125.1 192.4 122 189ZM128 189C131.1 185.6 142.4 186.5 146 188C149.6 189.5 149 194.6 149 198C149 201.4 149.6 206.3 146 208C142.4 209.7 131.1 211.2 128 208C124.9 204.8 124.9 192.4 128 189ZM122 212C118.9 208.6 107.6 209.5 104 211C100.4 212.5 101 217.6 101 221C101 224.4 100.4 229.3 104 231C107.6 232.7 118.9 234.2 122 231C125.1 227.8 125.1 215.4 122 212ZM128 212C131.1 208.6 142.4 209.5 146 211C149.6 212.5 149 217.6 149 221C149 224.4 149.6 229.3 146 231C142.4 232.7 131.1 234.2 128 231C124.9 227.8 124.9 215.4 128 212ZM122 238C118.9 228.7 107.7 234.6 104 237C100.3 239.4 99.2 245.4 100 252C100.8 258.6 105.3 269.2 109 276C112.7 282.8 119.8 298.5 122 292C124.2 285.5 125.1 247.3 122 238ZM128 238C131.1 228.7 142.3 234.6 146 237C149.7 239.4 150.8 245.4 150 252C149.2 258.6 144.7 269.2 141 276C137.3 282.8 130.2 298.5 128 292C125.8 285.5 124.9 247.3 128 238Z", "zij": "M96 166C92.9 158 82.9 157.7 79 158C75.1 158.3 73.3 162.2 73 168C72.7 173.8 75.3 184.2 77 192C78.7 199.8 82.2 206.2 83 214C83.8 221.8 82.3 229.8 82 238C81.7 246.2 79 260.3 81 262C83 263.7 91.3 257.7 94 248C96.7 238.3 96.7 218.9 97 205C97.3 191.1 99.1 174 96 166ZM154 166C157.1 158 167.1 157.7 171 158C174.9 158.3 176.7 162.2 177 168C177.3 173.8 174.7 184.2 173 192C171.3 199.8 167.8 206.2 167 214C166.2 221.8 167.7 229.8 168 238C168.3 246.2 171 260.3 169 262C167 263.7 158.7 257.7 156 248C153.3 238.3 153.3 218.9 153 205C152.7 191.1 150.9 174 154 166Z", "quad": "M93 290C89.8 281.3 79.4 280.6 75 284C70.6 287.4 68.5 299.6 67 310C65.5 320.4 65.2 332.2 66 345C66.8 357.8 69.3 375.1 72 385C74.7 394.9 78.9 403.9 82 403C85.1 402.1 88 391.6 90 380C92 368.4 93.5 350.3 94 335C94.5 319.7 96.2 298.7 93 290ZM157 290C160.2 281.3 170.6 280.6 175 284C179.4 287.4 181.5 299.6 183 310C184.5 320.4 184.8 332.2 184 345C183.2 357.8 180.7 375.1 178 385C175.3 394.9 171.1 403.9 168 403C164.9 402.1 162 391.6 160 380C158 368.4 156.5 350.3 156 335C155.5 319.7 153.8 298.7 157 290ZM117 308C114.6 298.8 104.4 290.6 101 296C97.6 301.4 98.2 324.9 97 340C95.8 355.1 93.7 373.9 94 385C94.3 396.1 96.6 403.8 99 405C101.4 406.2 105.3 401.4 108 392C110.7 382.6 113.5 364.3 115 350C116.5 335.7 119.4 317.2 117 308ZM133 308C135.4 298.8 145.6 290.6 149 296C152.4 301.4 151.8 324.9 153 340C154.2 355.1 156.3 373.9 156 385C155.7 396.1 153.4 403.8 151 405C148.6 406.2 144.7 401.4 142 392C139.3 382.6 136.5 364.3 135 350C133.5 335.7 130.6 317.2 133 308Z", "rug": "M355 152C351.1 140.8 347.4 134.9 343 130C338.6 125.1 333.1 121.6 329 123C324.9 124.4 320.7 130.9 319 138C317.3 145.1 318.1 156.2 319 165C319.9 173.8 320.9 182 324 190C327.1 198 331.7 209.3 337 212C342.3 214.7 350.1 208.7 355 206C359.9 203.3 366 205.2 366 196C366 186.8 358.9 163.2 355 152ZM395 152C398.9 140.8 402.6 134.9 407 130C411.4 125.1 416.9 121.6 421 123C425.1 124.4 429.3 130.9 431 138C432.7 145.1 431.9 156.2 431 165C430.1 173.8 429.1 182 426 190C422.9 198 418.3 209.3 413 212C407.7 214.7 399.9 208.7 395 206C390.1 203.3 384 205.2 384 196C384 186.8 391.1 163.2 395 152Z", "onderrug": "M373 196C371.8 186.1 368.4 201.1 365 204C361.6 206.9 357.8 210.4 353 213C348.2 215.6 340.6 215.8 337 219C333.4 222.2 333.2 227.1 332 232C330.8 236.9 326.8 244.3 330 248C333.2 251.7 343.9 251.6 351 254C358.1 256.4 368.3 271.9 372 262C375.7 252.1 374.2 205.9 373 196ZM377 196C378.2 186.1 381.6 201.1 385 204C388.4 206.9 392.2 210.4 397 213C401.8 215.6 409.4 215.8 413 219C416.6 222.2 416.8 227.1 418 232C419.2 236.9 423.2 244.3 420 248C416.8 251.7 406.1 251.6 399 254C391.9 256.4 381.7 271.9 378 262C374.3 252.1 375.8 205.9 377 196Z", "achterschouder": "M325 110C323.5 108.1 316.4 108.6 312 111C307.6 113.4 302.1 118.4 299 124C295.9 129.6 294.2 138.9 294 144C293.8 149.1 295.1 154.7 298 154C300.9 153.3 307.1 145.4 311 140C314.9 134.6 318.6 127.1 321 122C323.4 116.9 326.5 111.9 325 110ZM425 110C426.5 108.1 433.6 108.6 438 111C442.4 113.4 447.9 118.4 451 124C454.1 129.6 455.8 138.9 456 144C456.2 149.1 454.9 154.7 452 154C449.1 153.3 442.9 145.4 439 140C435.1 134.6 431.4 127.1 429 122C426.6 116.9 423.5 111.9 425 110Z", "triceps": "M313 146C310.4 144.3 301.9 154.6 298 160C294.1 165.4 291.9 172.6 290 178C288.1 183.4 286.1 188.4 287 192C287.9 195.6 291.9 199.7 295 199C298.1 198.3 301.9 192.9 305 188C308.1 183.1 311.6 177.1 313 170C314.4 162.9 315.6 147.7 313 146ZM437 146C439.6 144.3 448.1 154.6 452 160C455.9 165.4 458.1 172.6 460 178C461.9 183.4 463.9 188.4 463 192C462.1 195.6 458.1 199.7 455 199C451.9 198.3 448.1 192.9 445 188C441.9 183.1 438.4 177.1 437 170C435.6 162.9 434.4 147.7 437 146Z", "bil": "M372 274C368.8 267.7 360.3 265.4 353 263C345.7 260.6 334.8 256.8 329 260C323.2 263.2 320.2 274.7 319 282C317.8 289.3 318.3 297.7 322 303C325.7 308.3 334 311.6 341 313C348 314.4 357.7 313.2 363 311C368.3 308.8 370.5 306.3 372 300C373.5 293.7 375.2 280.3 372 274ZM378 274C381.2 267.7 389.7 265.4 397 263C404.3 260.6 415.2 256.8 421 260C426.8 263.2 429.8 274.7 431 282C432.2 289.3 431.7 297.7 428 303C424.3 308.3 416 311.6 409 313C402 314.4 392.3 313.2 387 311C381.7 308.8 379.5 306.3 378 300C376.5 293.7 374.8 280.3 378 274Z", "ham": "M342 319C338.3 311.5 323.6 307.4 319 311C314.4 314.6 315 328.6 315 340C315 351.4 316.8 367.1 319 378C321.2 388.9 325.1 401.6 328 404C330.9 406.4 333.8 400.3 336 392C338.2 383.7 340 367.4 341 355C342 342.6 345.7 326.5 342 319ZM408 319C411.7 311.5 426.4 307.4 431 311C435.6 314.6 435 328.6 435 340C435 351.4 433.2 367.1 431 378C428.8 388.9 424.9 401.6 422 404C419.1 406.4 416.2 400.3 414 392C411.8 383.7 410 367.4 409 355C408 342.6 404.3 326.5 408 319ZM368 318C364.6 313.8 350.9 312.9 347 320C343.1 327.1 345.7 347.2 345 360C344.3 372.8 341.6 387.2 343 395C344.4 402.8 349.9 408.6 353 406C356.1 403.4 358.6 390.4 361 380C363.4 369.6 365.8 355.5 367 345C368.2 334.5 371.4 322.2 368 318ZM382 318C385.4 313.8 399.1 312.9 403 320C406.9 327.1 404.3 347.2 405 360C405.7 372.8 408.4 387.2 407 395C405.6 402.8 400.1 408.6 397 406C393.9 403.4 391.4 390.4 389 380C386.6 369.6 384.2 355.5 383 345C381.8 334.5 378.6 322.2 382 318Z", "trap": "M110 91C108.1 90.2 108.9 96.3 105 99C101.1 101.7 86.7 105.1 87 107C87.3 108.9 102.1 110.5 107 110C111.9 109.5 115.5 107.2 116 104C116.5 100.8 111.9 91.8 110 91ZM140 91C141.9 90.2 141.1 96.3 145 99C148.9 101.7 163.3 105.1 163 107C162.7 108.9 147.9 110.5 143 110C138.1 109.5 134.5 107.2 134 104C133.5 100.8 138.1 91.8 140 91ZM373 82C371.5 64.7 366.6 82.9 364 86C361.4 89.1 363.9 96.1 358 100C352.1 103.9 331 105.3 329 109C327 112.7 340.9 115 346 122C351.1 129 354.4 138.8 359 150C363.6 161.2 370.6 199.6 373 188C375.4 176.4 374.5 99.3 373 82ZM377 82C378.5 64.7 383.4 82.9 386 86C388.6 89.1 386.1 96.1 392 100C397.9 103.9 419 105.3 421 109C423 112.7 409.1 115 404 122C398.9 129 395.6 138.8 391 150C386.4 161.2 379.4 199.6 377 188C374.6 176.4 375.5 99.3 377 82Z", "kuit": "M84 428C81.8 427.1 75.7 433.7 74 440C72.3 446.3 73 455.5 74 465C75 474.5 78.3 495.1 80 496C81.7 496.9 82.8 478.7 84 470C85.2 461.3 87 452.1 87 445C87 437.9 86.2 428.9 84 428ZM166 428C168.2 427.1 174.3 433.7 176 440C177.7 446.3 177 455.5 176 465C175 474.5 171.7 495.1 170 496C168.3 496.9 167.2 478.7 166 470C164.8 461.3 163 452.1 163 445C163 437.9 163.8 428.9 166 428ZM104 430C102.3 430 99 438.4 98 446C97 453.6 97.5 467.2 98 475C98.5 482.8 99.5 493.7 101 492C102.5 490.3 105.8 472.8 107 465C108.2 457.2 108.5 451.9 108 446C107.5 440.1 105.7 430 104 430ZM146 430C147.7 430 151 438.4 152 446C153 453.6 152.5 467.2 152 475C151.5 482.8 150.5 493.7 149 492C147.5 490.3 144.2 472.8 143 465C141.8 457.2 141.5 451.9 142 446C142.5 440.1 144.3 430 146 430ZM340 418C338 410.4 331.1 413.3 328 417C324.9 420.7 322.5 431 322 440C321.5 449 323 461.5 325 470C327 478.5 331.4 491.4 334 490C336.6 488.6 339 474.2 340 462C341 449.8 342 425.6 340 418ZM410 418C412 410.4 418.9 413.3 422 417C425.1 420.7 427.5 431 428 440C428.5 449 427 461.5 425 470C423 478.5 418.6 491.4 416 490C413.4 488.6 411 474.2 410 462C409 449.8 408 425.6 410 418ZM344 418C346 412.1 352.4 415.4 355 420C357.6 424.6 359 435.8 359 445C359 454.2 357.4 466.7 355 474C352.6 481.3 347 491.2 345 488C343 484.8 343.2 466.9 343 455C342.8 443.1 342 423.9 344 418ZM406 418C404 412.1 397.6 415.4 395 420C392.4 424.6 391 435.8 391 445C391 454.2 392.6 466.7 395 474C397.4 481.3 403 491.2 405 488C407 484.8 406.8 466.9 407 455C407.2 443.1 408 423.9 406 418Z"};
+const NAMES = {borst: 'borst', schouder: 'schouders', achterschouder: 'achterkant schouders', biceps: 'biceps', triceps: 'triceps', buik: 'buik', zij: 'zijkant buik', trap: 'nek en trapezius', rug: 'rug', onderrug: 'onderrug', bil: 'billen', quad: 'voorkant bovenbenen', ham: 'achterkant bovenbenen', kuit: 'kuiten'};
+const DEFAULTS = {Borst: ['borst'], Rug: ['rug'], Schouders: ['schouder', 'achterschouder'], Biceps: ['biceps'], Triceps: ['triceps'], Abs: ['buik'], Legs: ['quad', 'ham', 'bil']};
+// Oefeningen die vooral iets anders raken dan de hele spiergroep. De eerste treffer telt.
+const SPECIAL = [[/shrug/i, ['trap']], [/roemeense deadlift/i, ['ham', 'bil', 'onderrug']], [/deadlift|back extension/i, ['onderrug', 'bil', 'ham']], [/face pull|reverse fly/i, ['achterschouder']],
+  [/voorwaarts heffen/i, ['schouder']], [/zijwaartse plank/i, ['zij', 'buik']], [/twist|bicycle/i, ['buik', 'zij']], [/leg curl/i, ['ham']], [/hip thrust/i, ['bil']], [/kuit|calf/i, ['kuit']], [/leg extension/i, ['quad']], [/leg press|squat|lunge/i, ['quad', 'bil']]];
+const musclesOf = x => SPECIAL.find(([re]) => re.test(x.name))?.[1] || DEFAULTS[x.cat || catOf(x.name)] || [];
+const RANGES = {last: 'Laatste', 7: '7 dagen', 30: '30 dagen', 90: '90 dagen'};
+let range = '30';
+const periods = () => {
+  const all = logs();
+  if (range === 'last') return [all.slice(0, 1), all.slice(1, 2)];
+  const back = n => { const d = new Date(); d.setDate(d.getDate() - n); return iso(d); }, a = back(+range), b = back(2 * range);
+  return [all.filter(l => l.date > a), all.filter(l => l.date > b && l.date <= a)];
+};
+const tally = (list, keys) => {
+  const n = {};
+  for (const l of list) for (const x of l.items || []) for (const k of keys(x)) n[k] = (n[k] || 0) + x.sets.length;
+  return n;
+};
+// Zelfde plaatsen als in het voorbeeld, met de klok mee vanaf rechtsboven.
+const AXES = [['Borst', ['Borst'], -60], ['Abs', ['Abs'], 0], ['Schouders', ['Schouders'], 60], ['Armen', ['Biceps', 'Triceps'], 120], ['Legs', ['Legs'], 180], ['Rug', ['Rug'], 240]];
+const drawWeb = (now, before) => {
+  const sum = n => AXES.map(([, cs]) => cs.reduce((s, c) => s + (n[c] || 0), 0)), a = sum(now), b = sum(before), max = Math.max(1, ...a, ...b);
+  const at = (i, f) => { const w = AXES[i][2] * Math.PI / 180; return [(180 + 112 * f * Math.cos(w)).toFixed(1), (136 + 112 * f * Math.sin(w)).toFixed(1)]; };
+  const ring = f => AXES.map((_, i) => at(i, typeof f === 'number' ? f : f[i] / max).join()).join(' ');
+  const label = ([name,, deg], i) => { const [x, y] = at(i, 1.09); return `<text x="${x}" y="${+y + (deg === -60 || deg === 240 ? -4 : deg % 180 ? 14 : 5)}" text-anchor="${deg ? deg === 180 ? 'end' : 'middle' : 'start'}">${name}</text>`; };
+  return `<svg class="web" viewBox="0 0 360 272" role="img" aria-label="Verdeling in sets: ${AXES.map(([n], i) => `${n} ${a[i]}`).join(', ')}">
+    ${[1, .8, .6, .4, .2].map(f => `<polygon class="ring" points="${ring(f)}"/>`).join('')}${AXES.map((_, i) => `<line class="ring" x1="180" y1="136" x2="${at(i, 1)[0]}" y2="${at(i, 1)[1]}"/>`).join('')}
+    ${b.some(Boolean) ? `<polygon class="old" points="${ring(b)}"/>` : ''}${a.some(Boolean) ? `<polygon class="new" points="${ring(a)}"/>${a.map((v, i) => v ? `<circle cx="${at(i, v / max)[0]}" cy="${at(i, v / max)[1]}" r="4"/>` : '').join('')}` : ''}${AXES.map(label).join('')}</svg>`;
+};
+const drawMuscles = () => {
+  const [now, before] = periods(), sets = tally(now, musclesOf), group = x => [x.cat || catOf(x.name)].filter(Boolean), g = tally(now, group), h = tally(before, group);
+  const top = Math.max(1, ...Object.values(sets)), most = Math.max(1, ...Object.values(g)), done = Object.keys(sets).sort((a, b) => sets[b] - sets[a]);
+  const when = range === 'last' ? now[0] ? `Je laatste training, ${nice(now[0].date)}` : 'Je laatste training' : `De laatste ${range} dagen, ${now.length === 1 ? '1 training' : now.length + ' trainingen'}`;
+  return `<div class="tabs" role="group" aria-label="Periode">${Object.entries(RANGES).map(([k, v]) => `<button id="r${k}" data-range="${k}" aria-pressed="${k === range}">${v}</button>`).join('')}</div>
+    <p class="small" style="margin-top:12px">${esc(when)}</p>
+    <div class="cal body"><svg viewBox="0 0 500 580" role="img" aria-label="${done.length ? 'Getraind: ' + done.map(m => `${NAMES[m]} ${setsText(sets[m])}`).join(', ') : 'Nog geen spieren getraind in deze periode'}">
+      <g fill="#7d766a"><path d="M125 17C130.1 17 136.1 17.8 140 21C143.9 24.2 146.6 30.4 148 36C149.4 41.6 148.7 48.2 148 54C147.3 59.8 146.2 65.4 144 70C141.8 74.6 138.2 78.8 135 81C131.8 83.2 128.4 83 125 83C121.6 83 118.2 83.2 115 81C111.8 78.8 108.2 74.6 106 70C103.8 65.4 102.7 59.8 102 54C101.3 48.2 100.6 41.6 102 36C103.4 30.4 106.1 24.2 110 21C113.9 17.8 119.9 17 125 17Z"/><path d="M134 78C130.8 72.6 119.2 72.6 116 78C112.8 83.4 115.5 89.3 115 110C114.5 130.7 113.3 167.7 113 200C112.7 232.3 108.9 283 113 300C117.1 317 132.9 317 137 300C141.1 283 137.3 232.3 137 200C136.7 167.7 135.5 130.7 135 110C134.5 89.3 137.2 83.4 134 78ZM116 78C119.2 72.6 130.8 72.6 134 78C137.2 83.4 134.5 89.3 135 110C135.5 130.7 136.7 167.7 137 200C137.3 232.3 141.1 283 137 300C132.9 317 117.1 317 113 300C108.9 283 112.7 232.3 113 200C113.3 167.7 114.5 130.7 115 110C115.5 89.3 112.8 83.4 116 78Z"/><path d="M131 84C127.8 45.9 115.6 80.1 112 82C108.4 83.9 113.6 91.3 110 95C106.4 98.7 98.3 101.5 91 104C83.7 106.5 72.8 105.6 67 110C61.2 114.4 57.7 121.5 57 130C56.3 138.5 60.6 150.1 63 160C65.4 169.9 68.5 179.2 71 188C73.5 196.8 76.6 204.5 78 212C79.4 219.5 79.7 224.5 79 232C78.3 239.5 75.7 247.5 74 256C72.3 264.5 68.8 273.8 69 282C69.2 290.2 64.5 299.9 75 304C85.5 308.1 121.5 343.4 131 306C140.5 268.6 134.2 122.1 131 84ZM119 84C122.2 45.9 134.4 80.1 138 82C141.6 83.9 136.4 91.3 140 95C143.6 98.7 151.7 101.5 159 104C166.3 106.5 177.2 105.6 183 110C188.8 114.4 192.3 121.5 193 130C193.7 138.5 189.4 150.1 187 160C184.6 169.9 181.6 179.2 179 188C176.4 196.8 173.4 204.5 172 212C170.6 219.5 170.3 224.5 171 232C171.7 239.5 174.3 247.5 176 256C177.7 264.5 181.2 273.8 181 282C180.8 290.2 185.5 299.9 175 304C164.5 308.1 128.5 343.4 119 306C109.5 268.6 115.8 122.1 119 84Z"/><path d="M79 107C77 100 66.4 106.5 61 109C55.6 111.5 50.4 115.4 47 122C43.6 128.6 42.7 138.8 41 148C39.3 157.2 38.9 167.2 37 176C35.1 184.8 32.2 191.2 30 200C27.8 208.8 25.4 217.5 24 228C22.6 238.5 22 253.5 22 262C22 270.5 21.8 274.9 24 278C26.2 281.1 32.3 282.7 35 280C37.7 277.3 37.8 270.2 40 262C42.2 253.8 45.5 241.7 48 232C50.5 222.3 52.5 214.2 55 205C57.5 195.8 59.9 187.3 63 178C66.1 168.7 70.3 162.1 73 150C75.7 137.9 81 114 79 107ZM171 107C173 100 183.6 106.5 189 109C194.4 111.5 199.6 115.4 203 122C206.4 128.6 207.3 138.8 209 148C210.7 157.2 211.1 167.2 213 176C214.9 184.8 217.8 191.2 220 200C222.2 208.8 224.6 217.5 226 228C227.4 238.5 228 253.5 228 262C228 270.5 228.2 274.9 226 278C223.8 281.1 217.7 282.7 215 280C212.3 277.3 212.2 270.2 210 262C207.8 253.8 204.6 241.7 202 232C199.4 222.3 197.6 214.2 195 205C192.4 195.8 190.1 187.3 187 178C183.9 168.7 179.7 162.1 177 150C174.3 137.9 169 114 171 107Z"/><path d="M35 272C32.5 269.6 26.7 270.8 24 274C21.3 277.2 19.2 285.1 19 291C18.8 296.9 21.1 305.1 23 309C24.9 312.9 27.6 314.9 30 314C32.4 313.1 35.5 308.4 37 304C38.5 299.6 39.3 293.4 39 288C38.7 282.6 37.5 274.4 35 272ZM215 272C217.6 269.6 223.3 270.8 226 274C228.7 277.2 230.8 285.1 231 291C231.2 296.9 228.9 305.1 227 309C225.1 312.9 222.4 314.9 220 314C217.6 313.1 214.5 308.4 213 304C211.5 299.6 210.7 293.4 211 288C211.3 282.6 212.4 274.4 215 272Z"/><path d="M122 296C119.5 284.4 113.3 276.4 105 272C96.7 267.6 80 265.2 73 270C66 274.8 65.9 288.1 64 300C62.1 311.9 61.3 325.6 62 340C62.7 354.4 65.8 371.7 68 385C70.2 398.3 74.5 407.3 75 418C75.5 428.7 71.2 437.5 71 448C70.8 458.5 72 468.1 74 480C76 491.9 81 507.8 83 518C85 528.2 82.9 536.3 86 540C89.1 543.7 98.5 544.2 101 540C103.5 535.8 100 525.2 101 515C102 504.8 105.5 491.4 107 480C108.5 468.6 110 458.5 110 448C110 437.5 106.5 428.7 107 418C107.5 407.3 110.8 398.3 113 385C115.2 371.7 118.5 355.1 120 340C121.5 324.9 124.5 307.6 122 296ZM128 296C130.6 284.4 136.7 276.4 145 272C153.3 267.6 170 265.2 177 270C184 274.8 184.1 288.1 186 300C187.9 311.9 188.7 325.6 188 340C187.3 354.4 184.2 371.7 182 385C179.8 398.3 175.5 407.3 175 418C174.5 428.7 178.8 437.5 179 448C179.2 458.5 178 468.1 176 480C174 491.9 169 507.8 167 518C165 528.2 167.1 536.3 164 540C160.9 543.7 151.6 544.2 149 540C146.4 535.8 150 525.2 149 515C148 504.8 144.5 491.4 143 480C141.5 468.6 140 458.5 140 448C140 437.5 143.5 428.7 143 418C142.5 407.3 139.2 398.3 137 385C134.8 371.7 131.5 355.1 130 340C128.5 324.9 125.5 307.6 128 296Z"/><path d="M101 530C98.1 526.6 90.4 526.3 86 530C81.6 533.7 76.4 546.6 75 552C73.6 557.4 74.3 560.3 78 562C81.7 563.7 92.8 564 97 562C101.2 560 102.3 555.4 103 550C103.7 544.6 103.9 533.4 101 530ZM149 530C151.9 526.6 159.6 526.3 164 530C168.4 533.7 173.6 546.6 175 552C176.4 557.4 175.7 560.3 172 562C168.3 563.7 157.2 564 153 562C148.8 560 147.7 555.4 147 550C146.3 544.6 146.1 533.4 149 530Z"/><path d="M375 17C380.1 17 386.1 17.8 390 21C393.9 24.2 396.6 30.4 398 36C399.4 41.6 398.7 48.2 398 54C397.3 59.8 396.2 65.4 394 70C391.8 74.6 388.2 78.8 385 81C381.8 83.2 378.4 83 375 83C371.6 83 368.2 83.2 365 81C361.8 78.8 358.2 74.6 356 70C353.8 65.4 352.7 59.8 352 54C351.3 48.2 350.6 41.6 352 36C353.4 30.4 356.1 24.2 360 21C363.9 17.8 369.9 17 375 17Z"/><path d="M384 78C380.8 72.6 369.2 72.6 366 78C362.8 83.4 365.5 89.3 365 110C364.5 130.7 363.3 167.7 363 200C362.7 232.3 358.9 283 363 300C367.1 317 382.9 317 387 300C391.1 283 387.3 232.3 387 200C386.7 167.7 385.5 130.7 385 110C384.5 89.3 387.2 83.4 384 78ZM366 78C369.2 72.6 380.8 72.6 384 78C387.2 83.4 384.5 89.3 385 110C385.5 130.7 386.7 167.7 387 200C387.3 232.3 391.1 283 387 300C382.9 317 367.1 317 363 300C358.9 283 362.7 232.3 363 200C363.3 167.7 364.5 130.7 365 110C365.5 89.3 362.8 83.4 366 78Z"/><path d="M381 84C377.8 45.9 365.6 80.1 362 82C358.4 83.9 363.6 91.3 360 95C356.4 98.7 348.3 101.5 341 104C333.7 106.5 322.8 105.6 317 110C311.2 114.4 307.7 121.5 307 130C306.3 138.5 310.6 150.1 313 160C315.4 169.9 318.4 179.2 321 188C323.6 196.8 326.6 204.5 328 212C329.4 219.5 329.7 224.5 329 232C328.3 239.5 325.7 247.5 324 256C322.3 264.5 318.8 273.8 319 282C319.2 290.2 314.5 299.9 325 304C335.5 308.1 371.5 343.4 381 306C390.5 268.6 384.2 122.1 381 84ZM369 84C372.2 45.9 384.4 80.1 388 82C391.6 83.9 386.4 91.3 390 95C393.6 98.7 401.7 101.5 409 104C416.3 106.5 427.2 105.6 433 110C438.8 114.4 442.3 121.5 443 130C443.7 138.5 439.4 150.1 437 160C434.6 169.9 431.6 179.2 429 188C426.4 196.8 423.4 204.5 422 212C420.6 219.5 420.3 224.5 421 232C421.7 239.5 424.3 247.5 426 256C427.7 264.5 431.2 273.8 431 282C430.8 290.2 435.5 299.9 425 304C414.5 308.1 378.5 343.4 369 306C359.5 268.6 365.8 122.1 369 84Z"/><path d="M329 107C327 100 316.4 106.5 311 109C305.6 111.5 300.4 115.4 297 122C293.6 128.6 292.7 138.8 291 148C289.3 157.2 288.9 167.2 287 176C285.1 184.8 282.2 191.2 280 200C277.8 208.8 275.4 217.5 274 228C272.6 238.5 272 253.5 272 262C272 270.5 271.8 274.9 274 278C276.2 281.1 282.3 282.7 285 280C287.7 277.3 287.8 270.2 290 262C292.2 253.8 295.4 241.7 298 232C300.6 222.3 302.4 214.2 305 205C307.6 195.8 309.9 187.3 313 178C316.1 168.7 320.3 162.1 323 150C325.7 137.9 331 114 329 107ZM421 107C423 100 433.6 106.5 439 109C444.4 111.5 449.6 115.4 453 122C456.4 128.6 457.3 138.8 459 148C460.7 157.2 461.1 167.2 463 176C464.9 184.8 467.8 191.2 470 200C472.2 208.8 474.6 217.5 476 228C477.4 238.5 478 253.5 478 262C478 270.5 478.2 274.9 476 278C473.8 281.1 467.7 282.7 465 280C462.3 277.3 462.2 270.2 460 262C457.8 253.8 454.6 241.7 452 232C449.4 222.3 447.6 214.2 445 205C442.4 195.8 440.1 187.3 437 178C433.9 168.7 429.7 162.1 427 150C424.3 137.9 419 114 421 107Z"/><path d="M285 272C282.4 269.6 276.7 270.8 274 274C271.3 277.2 269.2 285.1 269 291C268.8 296.9 271.1 305.1 273 309C274.9 312.9 277.6 314.9 280 314C282.4 313.1 285.5 308.4 287 304C288.5 299.6 289.3 293.4 289 288C288.7 282.6 287.6 274.4 285 272ZM465 272C467.6 269.6 473.3 270.8 476 274C478.7 277.2 480.8 285.1 481 291C481.2 296.9 478.9 305.1 477 309C475.1 312.9 472.4 314.9 470 314C467.6 313.1 464.5 308.4 463 304C461.5 299.6 460.7 293.4 461 288C461.3 282.6 462.4 274.4 465 272Z"/><path d="M372 296C369.4 284.4 363.3 276.4 355 272C346.7 267.6 330 265.2 323 270C316 274.8 315.9 288.1 314 300C312.1 311.9 311.3 325.6 312 340C312.7 354.4 315.8 371.7 318 385C320.2 398.3 324.5 407.3 325 418C325.5 428.7 321.2 437.5 321 448C320.8 458.5 322 468.1 324 480C326 491.9 331 507.8 333 518C335 528.2 332.9 536.3 336 540C339.1 543.7 348.4 544.2 351 540C353.6 535.8 350 525.2 351 515C352 504.8 355.5 491.4 357 480C358.5 468.6 360 458.5 360 448C360 437.5 356.5 428.7 357 418C357.5 407.3 360.8 398.3 363 385C365.2 371.7 368.5 355.1 370 340C371.5 324.9 374.6 307.6 372 296ZM378 296C380.6 284.4 386.7 276.4 395 272C403.3 267.6 420 265.2 427 270C434 274.8 434.1 288.1 436 300C437.9 311.9 438.7 325.6 438 340C437.3 354.4 434.2 371.7 432 385C429.8 398.3 425.5 407.3 425 418C424.5 428.7 428.8 437.5 429 448C429.2 458.5 428 468.1 426 480C424 491.9 419 507.8 417 518C415 528.2 417.1 536.3 414 540C410.9 543.7 401.6 544.2 399 540C396.4 535.8 400 525.2 399 515C398 504.8 394.5 491.4 393 480C391.5 468.6 390 458.5 390 448C390 437.5 393.5 428.7 393 418C392.5 407.3 389.2 398.3 387 385C384.8 371.7 381.5 355.1 380 340C378.5 324.9 375.4 307.6 378 296Z"/><path d="M351 530C348.1 526.6 340.4 526.3 336 530C331.6 533.7 326.4 546.6 325 552C323.6 557.4 324.3 560.3 328 562C331.7 563.7 342.8 564 347 562C351.2 560 352.3 555.4 353 550C353.7 544.6 353.9 533.4 351 530ZM399 530C401.9 526.6 409.6 526.3 414 530C418.4 533.7 423.6 546.6 425 552C426.4 557.4 425.7 560.3 422 562C418.3 563.7 407.2 564 403 562C398.8 560 397.7 555.4 397 550C396.3 544.6 396.1 533.4 399 530Z"/></g><path d="M122 120C119.3 113.2 111.6 114 105 113C98.4 112 89 112.1 83 114C77 115.9 72.2 119.2 70 124C67.8 128.8 68 136.6 70 142C72 147.4 76.4 152.9 82 156C87.6 159.1 96.4 160.5 103 160C109.6 159.5 117.8 159.8 121 153C124.2 146.2 124.7 126.8 122 120ZM128 120C130.7 113.2 138.4 114 145 113C151.6 112 161.1 112.1 167 114C172.9 115.9 177.8 119.2 180 124C182.2 128.8 182 136.6 180 142C178 147.4 173.6 152.9 168 156C162.4 159.1 153.6 160.5 147 160C140.4 159.5 132.2 159.8 129 153C125.8 146.2 125.3 126.8 128 120ZM77 110C76.5 106.8 66.8 108.6 62 111C57.2 113.4 52.1 118.4 49 124C45.9 129.6 44.3 138.4 44 144C43.7 149.6 44.5 156.2 47 157C49.5 157.8 55.9 153.6 59 149C62.1 144.4 61.9 136.6 65 130C68.1 123.4 77.5 113.2 77 110ZM173 110C173.5 106.8 183.2 108.6 188 111C192.8 113.4 197.9 118.4 201 124C204.1 129.6 205.7 138.4 206 144C206.3 149.6 205.6 156.2 203 157C200.4 157.8 194.1 153.6 191 149C187.9 144.4 188.1 136.6 185 130C181.9 123.4 172.5 113.2 173 110ZM63 153C60.8 151 52.7 157.4 49 162C45.3 166.6 42.7 174.9 41 180C39.3 185.1 38.3 188.8 39 192C39.7 195.2 42.5 199.3 45 199C47.5 198.7 51.1 194.2 54 190C56.9 185.8 60.5 180.3 62 174C63.5 167.7 65.2 155 63 153ZM187 153C189.2 151 197.3 157.4 201 162C204.7 166.6 207.3 174.9 209 180C210.7 185.1 211.7 188.8 211 192C210.3 195.2 207.6 199.3 205 199C202.4 198.7 198.9 194.2 196 190C193.1 185.8 189.5 180.3 188 174C186.5 167.7 184.8 155 187 153ZM122 166C118.9 162.6 107.6 163.5 104 165C100.4 166.5 101 171.6 101 175C101 178.4 100.4 183.3 104 185C107.6 186.7 118.9 188.2 122 185C125.1 181.8 125.1 169.4 122 166ZM128 166C131.1 162.6 142.4 163.5 146 165C149.6 166.5 149 171.6 149 175C149 178.4 149.6 183.3 146 185C142.4 186.7 131.1 188.2 128 185C124.9 181.8 124.9 169.4 128 166ZM122 189C118.9 185.6 107.6 186.5 104 188C100.4 189.5 101 194.6 101 198C101 201.4 100.4 206.3 104 208C107.6 209.7 118.9 211.2 122 208C125.1 204.8 125.1 192.4 122 189ZM128 189C131.1 185.6 142.4 186.5 146 188C149.6 189.5 149 194.6 149 198C149 201.4 149.6 206.3 146 208C142.4 209.7 131.1 211.2 128 208C124.9 204.8 124.9 192.4 128 189ZM122 212C118.9 208.6 107.6 209.5 104 211C100.4 212.5 101 217.6 101 221C101 224.4 100.4 229.3 104 231C107.6 232.7 118.9 234.2 122 231C125.1 227.8 125.1 215.4 122 212ZM128 212C131.1 208.6 142.4 209.5 146 211C149.6 212.5 149 217.6 149 221C149 224.4 149.6 229.3 146 231C142.4 232.7 131.1 234.2 128 231C124.9 227.8 124.9 215.4 128 212ZM122 238C118.9 228.7 107.7 234.6 104 237C100.3 239.4 99.2 245.4 100 252C100.8 258.6 105.3 269.2 109 276C112.7 282.8 119.8 298.5 122 292C124.2 285.5 125.1 247.3 122 238ZM128 238C131.1 228.7 142.3 234.6 146 237C149.7 239.4 150.8 245.4 150 252C149.2 258.6 144.7 269.2 141 276C137.3 282.8 130.2 298.5 128 292C125.8 285.5 124.9 247.3 128 238ZM96 166C92.9 158 82.9 157.7 79 158C75.1 158.3 73.3 162.2 73 168C72.7 173.8 75.3 184.2 77 192C78.7 199.8 82.2 206.2 83 214C83.8 221.8 82.3 229.8 82 238C81.7 246.2 79 260.3 81 262C83 263.7 91.3 257.7 94 248C96.7 238.3 96.7 218.9 97 205C97.3 191.1 99.1 174 96 166ZM154 166C157.1 158 167.1 157.7 171 158C174.9 158.3 176.7 162.2 177 168C177.3 173.8 174.7 184.2 173 192C171.3 199.8 167.8 206.2 167 214C166.2 221.8 167.7 229.8 168 238C168.3 246.2 171 260.3 169 262C167 263.7 158.7 257.7 156 248C153.3 238.3 153.3 218.9 153 205C152.7 191.1 150.9 174 154 166ZM93 290C89.8 281.3 79.4 280.6 75 284C70.6 287.4 68.5 299.6 67 310C65.5 320.4 65.2 332.2 66 345C66.8 357.8 69.3 375.1 72 385C74.7 394.9 78.9 403.9 82 403C85.1 402.1 88 391.6 90 380C92 368.4 93.5 350.3 94 335C94.5 319.7 96.2 298.7 93 290ZM157 290C160.2 281.3 170.6 280.6 175 284C179.4 287.4 181.5 299.6 183 310C184.5 320.4 184.8 332.2 184 345C183.2 357.8 180.7 375.1 178 385C175.3 394.9 171.1 403.9 168 403C164.9 402.1 162 391.6 160 380C158 368.4 156.5 350.3 156 335C155.5 319.7 153.8 298.7 157 290ZM117 308C114.6 298.8 104.4 290.6 101 296C97.6 301.4 98.2 324.9 97 340C95.8 355.1 93.7 373.9 94 385C94.3 396.1 96.6 403.8 99 405C101.4 406.2 105.3 401.4 108 392C110.7 382.6 113.5 364.3 115 350C116.5 335.7 119.4 317.2 117 308ZM133 308C135.4 298.8 145.6 290.6 149 296C152.4 301.4 151.8 324.9 153 340C154.2 355.1 156.3 373.9 156 385C155.7 396.1 153.4 403.8 151 405C148.6 406.2 144.7 401.4 142 392C139.3 382.6 136.5 364.3 135 350C133.5 335.7 130.6 317.2 133 308ZM355 152C351.1 140.8 347.4 134.9 343 130C338.6 125.1 333.1 121.6 329 123C324.9 124.4 320.7 130.9 319 138C317.3 145.1 318.1 156.2 319 165C319.9 173.8 320.9 182 324 190C327.1 198 331.7 209.3 337 212C342.3 214.7 350.1 208.7 355 206C359.9 203.3 366 205.2 366 196C366 186.8 358.9 163.2 355 152ZM395 152C398.9 140.8 402.6 134.9 407 130C411.4 125.1 416.9 121.6 421 123C425.1 124.4 429.3 130.9 431 138C432.7 145.1 431.9 156.2 431 165C430.1 173.8 429.1 182 426 190C422.9 198 418.3 209.3 413 212C407.7 214.7 399.9 208.7 395 206C390.1 203.3 384 205.2 384 196C384 186.8 391.1 163.2 395 152ZM373 196C371.8 186.1 368.4 201.1 365 204C361.6 206.9 357.8 210.4 353 213C348.2 215.6 340.6 215.8 337 219C333.4 222.2 333.2 227.1 332 232C330.8 236.9 326.8 244.3 330 248C333.2 251.7 343.9 251.6 351 254C358.1 256.4 368.3 271.9 372 262C375.7 252.1 374.2 205.9 373 196ZM377 196C378.2 186.1 381.6 201.1 385 204C388.4 206.9 392.2 210.4 397 213C401.8 215.6 409.4 215.8 413 219C416.6 222.2 416.8 227.1 418 232C419.2 236.9 423.2 244.3 420 248C416.8 251.7 406.1 251.6 399 254C391.9 256.4 381.7 271.9 378 262C374.3 252.1 375.8 205.9 377 196ZM325 110C323.5 108.1 316.4 108.6 312 111C307.6 113.4 302.1 118.4 299 124C295.9 129.6 294.2 138.9 294 144C293.8 149.1 295.1 154.7 298 154C300.9 153.3 307.1 145.4 311 140C314.9 134.6 318.6 127.1 321 122C323.4 116.9 326.5 111.9 325 110ZM425 110C426.5 108.1 433.6 108.6 438 111C442.4 113.4 447.9 118.4 451 124C454.1 129.6 455.8 138.9 456 144C456.2 149.1 454.9 154.7 452 154C449.1 153.3 442.9 145.4 439 140C435.1 134.6 431.4 127.1 429 122C426.6 116.9 423.5 111.9 425 110ZM313 146C310.4 144.3 301.9 154.6 298 160C294.1 165.4 291.9 172.6 290 178C288.1 183.4 286.1 188.4 287 192C287.9 195.6 291.9 199.7 295 199C298.1 198.3 301.9 192.9 305 188C308.1 183.1 311.6 177.1 313 170C314.4 162.9 315.6 147.7 313 146ZM437 146C439.6 144.3 448.1 154.6 452 160C455.9 165.4 458.1 172.6 460 178C461.9 183.4 463.9 188.4 463 192C462.1 195.6 458.1 199.7 455 199C451.9 198.3 448.1 192.9 445 188C441.9 183.1 438.4 177.1 437 170C435.6 162.9 434.4 147.7 437 146ZM372 274C368.8 267.7 360.3 265.4 353 263C345.7 260.6 334.8 256.8 329 260C323.2 263.2 320.2 274.7 319 282C317.8 289.3 318.3 297.7 322 303C325.7 308.3 334 311.6 341 313C348 314.4 357.7 313.2 363 311C368.3 308.8 370.5 306.3 372 300C373.5 293.7 375.2 280.3 372 274ZM378 274C381.2 267.7 389.7 265.4 397 263C404.3 260.6 415.2 256.8 421 260C426.8 263.2 429.8 274.7 431 282C432.2 289.3 431.7 297.7 428 303C424.3 308.3 416 311.6 409 313C402 314.4 392.3 313.2 387 311C381.7 308.8 379.5 306.3 378 300C376.5 293.7 374.8 280.3 378 274ZM342 319C338.3 311.5 323.6 307.4 319 311C314.4 314.6 315 328.6 315 340C315 351.4 316.8 367.1 319 378C321.2 388.9 325.1 401.6 328 404C330.9 406.4 333.8 400.3 336 392C338.2 383.7 340 367.4 341 355C342 342.6 345.7 326.5 342 319ZM408 319C411.7 311.5 426.4 307.4 431 311C435.6 314.6 435 328.6 435 340C435 351.4 433.2 367.1 431 378C428.8 388.9 424.9 401.6 422 404C419.1 406.4 416.2 400.3 414 392C411.8 383.7 410 367.4 409 355C408 342.6 404.3 326.5 408 319ZM368 318C364.6 313.8 350.9 312.9 347 320C343.1 327.1 345.7 347.2 345 360C344.3 372.8 341.6 387.2 343 395C344.4 402.8 349.9 408.6 353 406C356.1 403.4 358.6 390.4 361 380C363.4 369.6 365.8 355.5 367 345C368.2 334.5 371.4 322.2 368 318ZM382 318C385.4 313.8 399.1 312.9 403 320C406.9 327.1 404.3 347.2 405 360C405.7 372.8 408.4 387.2 407 395C405.6 402.8 400.1 408.6 397 406C393.9 403.4 391.4 390.4 389 380C386.6 369.6 384.2 355.5 383 345C381.8 334.5 378.6 322.2 382 318ZM110 91C108.1 90.2 108.9 96.3 105 99C101.1 101.7 86.7 105.1 87 107C87.3 108.9 102.1 110.5 107 110C111.9 109.5 115.5 107.2 116 104C116.5 100.8 111.9 91.8 110 91ZM140 91C141.9 90.2 141.1 96.3 145 99C148.9 101.7 163.3 105.1 163 107C162.7 108.9 147.9 110.5 143 110C138.1 109.5 134.5 107.2 134 104C133.5 100.8 138.1 91.8 140 91ZM373 82C371.5 64.7 366.6 82.9 364 86C361.4 89.1 363.9 96.1 358 100C352.1 103.9 331 105.3 329 109C327 112.7 340.9 115 346 122C351.1 129 354.4 138.8 359 150C363.6 161.2 370.6 199.6 373 188C375.4 176.4 374.5 99.3 373 82ZM377 82C378.5 64.7 383.4 82.9 386 86C388.6 89.1 386.1 96.1 392 100C397.9 103.9 419 105.3 421 109C423 112.7 409.1 115 404 122C398.9 129 395.6 138.8 391 150C386.4 161.2 379.4 199.6 377 188C374.6 176.4 375.5 99.3 377 82ZM84 428C81.8 427.1 75.7 433.7 74 440C72.3 446.3 73 455.5 74 465C75 474.5 78.3 495.1 80 496C81.7 496.9 82.8 478.7 84 470C85.2 461.3 87 452.1 87 445C87 437.9 86.2 428.9 84 428ZM166 428C168.2 427.1 174.3 433.7 176 440C177.7 446.3 177 455.5 176 465C175 474.5 171.7 495.1 170 496C168.3 496.9 167.2 478.7 166 470C164.8 461.3 163 452.1 163 445C163 437.9 163.8 428.9 166 428ZM104 430C102.3 430 99 438.4 98 446C97 453.6 97.5 467.2 98 475C98.5 482.8 99.5 493.7 101 492C102.5 490.3 105.8 472.8 107 465C108.2 457.2 108.5 451.9 108 446C107.5 440.1 105.7 430 104 430ZM146 430C147.7 430 151 438.4 152 446C153 453.6 152.5 467.2 152 475C151.5 482.8 150.5 493.7 149 492C147.5 490.3 144.2 472.8 143 465C141.8 457.2 141.5 451.9 142 446C142.5 440.1 144.3 430 146 430ZM340 418C338 410.4 331.1 413.3 328 417C324.9 420.7 322.5 431 322 440C321.5 449 323 461.5 325 470C327 478.5 331.4 491.4 334 490C336.6 488.6 339 474.2 340 462C341 449.8 342 425.6 340 418ZM410 418C412 410.4 418.9 413.3 422 417C425.1 420.7 427.5 431 428 440C428.5 449 427 461.5 425 470C423 478.5 418.6 491.4 416 490C413.4 488.6 411 474.2 410 462C409 449.8 408 425.6 410 418ZM344 418C346 412.1 352.4 415.4 355 420C357.6 424.6 359 435.8 359 445C359 454.2 357.4 466.7 355 474C352.6 481.3 347 491.2 345 488C343 484.8 343.2 466.9 343 455C342.8 443.1 342 423.9 344 418ZM406 418C404 412.1 397.6 415.4 395 420C392.4 424.6 391 435.8 391 445C391 454.2 392.6 466.7 395 474C397.4 481.3 403 491.2 405 488C407 484.8 406.8 466.9 407 455C407.2 443.1 408 423.9 406 418ZM47 208C45.8 201.2 37.6 196.6 34 200C30.4 203.4 27.7 217.5 26 228C24.3 238.5 22.8 255.2 24 262C25.2 268.8 30.1 271.7 33 268C35.9 264.3 38.6 250.2 41 240C43.4 229.8 48.2 214.8 47 208ZM203 208C204.2 201.2 212.4 196.6 216 200C219.6 203.4 222.3 217.5 224 228C225.7 238.5 227.2 255.2 226 262C224.8 268.8 219.9 271.7 217 268C214.1 264.3 211.4 250.2 209 240C206.6 229.8 201.8 214.8 203 208ZM297 208C295.8 201.2 287.6 196.6 284 200C280.4 203.4 277.7 217.5 276 228C274.3 238.5 272.8 255.2 274 262C275.2 268.8 280.1 271.7 283 268C285.9 264.3 288.6 250.2 291 240C293.4 229.8 298.2 214.8 297 208ZM453 208C454.2 201.2 462.4 196.6 466 200C469.6 203.4 472.3 217.5 474 228C475.7 238.5 477.2 255.2 476 262C474.8 268.8 469.9 271.7 467 268C464.1 264.3 461.4 250.2 459 240C456.6 229.8 451.8 214.8 453 208Z" fill="#8d8678"/>${done.map(m => `<path data-m="${m}" d="${SHAPES[m]}" fill="#ffc62e" fill-opacity="${(.3 + .7 * sets[m] / top).toFixed(2)}"/>`).join('')}<path d="M122 120C119.3 113.2 111.6 114 105 113C98.4 112 89 112.1 83 114C77 115.9 72.2 119.2 70 124C67.8 128.8 68 136.6 70 142C72 147.4 76.4 152.9 82 156C87.6 159.1 96.4 160.5 103 160C109.6 159.5 117.8 159.8 121 153C124.2 146.2 124.7 126.8 122 120ZM128 120C130.7 113.2 138.4 114 145 113C151.6 112 161.1 112.1 167 114C172.9 115.9 177.8 119.2 180 124C182.2 128.8 182 136.6 180 142C178 147.4 173.6 152.9 168 156C162.4 159.1 153.6 160.5 147 160C140.4 159.5 132.2 159.8 129 153C125.8 146.2 125.3 126.8 128 120ZM77 110C76.5 106.8 66.8 108.6 62 111C57.2 113.4 52.1 118.4 49 124C45.9 129.6 44.3 138.4 44 144C43.7 149.6 44.5 156.2 47 157C49.5 157.8 55.9 153.6 59 149C62.1 144.4 61.9 136.6 65 130C68.1 123.4 77.5 113.2 77 110ZM173 110C173.5 106.8 183.2 108.6 188 111C192.8 113.4 197.9 118.4 201 124C204.1 129.6 205.7 138.4 206 144C206.3 149.6 205.6 156.2 203 157C200.4 157.8 194.1 153.6 191 149C187.9 144.4 188.1 136.6 185 130C181.9 123.4 172.5 113.2 173 110ZM63 153C60.8 151 52.7 157.4 49 162C45.3 166.6 42.7 174.9 41 180C39.3 185.1 38.3 188.8 39 192C39.7 195.2 42.5 199.3 45 199C47.5 198.7 51.1 194.2 54 190C56.9 185.8 60.5 180.3 62 174C63.5 167.7 65.2 155 63 153ZM187 153C189.2 151 197.3 157.4 201 162C204.7 166.6 207.3 174.9 209 180C210.7 185.1 211.7 188.8 211 192C210.3 195.2 207.6 199.3 205 199C202.4 198.7 198.9 194.2 196 190C193.1 185.8 189.5 180.3 188 174C186.5 167.7 184.8 155 187 153ZM122 166C118.9 162.6 107.6 163.5 104 165C100.4 166.5 101 171.6 101 175C101 178.4 100.4 183.3 104 185C107.6 186.7 118.9 188.2 122 185C125.1 181.8 125.1 169.4 122 166ZM128 166C131.1 162.6 142.4 163.5 146 165C149.6 166.5 149 171.6 149 175C149 178.4 149.6 183.3 146 185C142.4 186.7 131.1 188.2 128 185C124.9 181.8 124.9 169.4 128 166ZM122 189C118.9 185.6 107.6 186.5 104 188C100.4 189.5 101 194.6 101 198C101 201.4 100.4 206.3 104 208C107.6 209.7 118.9 211.2 122 208C125.1 204.8 125.1 192.4 122 189ZM128 189C131.1 185.6 142.4 186.5 146 188C149.6 189.5 149 194.6 149 198C149 201.4 149.6 206.3 146 208C142.4 209.7 131.1 211.2 128 208C124.9 204.8 124.9 192.4 128 189ZM122 212C118.9 208.6 107.6 209.5 104 211C100.4 212.5 101 217.6 101 221C101 224.4 100.4 229.3 104 231C107.6 232.7 118.9 234.2 122 231C125.1 227.8 125.1 215.4 122 212ZM128 212C131.1 208.6 142.4 209.5 146 211C149.6 212.5 149 217.6 149 221C149 224.4 149.6 229.3 146 231C142.4 232.7 131.1 234.2 128 231C124.9 227.8 124.9 215.4 128 212ZM122 238C118.9 228.7 107.7 234.6 104 237C100.3 239.4 99.2 245.4 100 252C100.8 258.6 105.3 269.2 109 276C112.7 282.8 119.8 298.5 122 292C124.2 285.5 125.1 247.3 122 238ZM128 238C131.1 228.7 142.3 234.6 146 237C149.7 239.4 150.8 245.4 150 252C149.2 258.6 144.7 269.2 141 276C137.3 282.8 130.2 298.5 128 292C125.8 285.5 124.9 247.3 128 238ZM96 166C92.9 158 82.9 157.7 79 158C75.1 158.3 73.3 162.2 73 168C72.7 173.8 75.3 184.2 77 192C78.7 199.8 82.2 206.2 83 214C83.8 221.8 82.3 229.8 82 238C81.7 246.2 79 260.3 81 262C83 263.7 91.3 257.7 94 248C96.7 238.3 96.7 218.9 97 205C97.3 191.1 99.1 174 96 166ZM154 166C157.1 158 167.1 157.7 171 158C174.9 158.3 176.7 162.2 177 168C177.3 173.8 174.7 184.2 173 192C171.3 199.8 167.8 206.2 167 214C166.2 221.8 167.7 229.8 168 238C168.3 246.2 171 260.3 169 262C167 263.7 158.7 257.7 156 248C153.3 238.3 153.3 218.9 153 205C152.7 191.1 150.9 174 154 166ZM93 290C89.8 281.3 79.4 280.6 75 284C70.6 287.4 68.5 299.6 67 310C65.5 320.4 65.2 332.2 66 345C66.8 357.8 69.3 375.1 72 385C74.7 394.9 78.9 403.9 82 403C85.1 402.1 88 391.6 90 380C92 368.4 93.5 350.3 94 335C94.5 319.7 96.2 298.7 93 290ZM157 290C160.2 281.3 170.6 280.6 175 284C179.4 287.4 181.5 299.6 183 310C184.5 320.4 184.8 332.2 184 345C183.2 357.8 180.7 375.1 178 385C175.3 394.9 171.1 403.9 168 403C164.9 402.1 162 391.6 160 380C158 368.4 156.5 350.3 156 335C155.5 319.7 153.8 298.7 157 290ZM117 308C114.6 298.8 104.4 290.6 101 296C97.6 301.4 98.2 324.9 97 340C95.8 355.1 93.7 373.9 94 385C94.3 396.1 96.6 403.8 99 405C101.4 406.2 105.3 401.4 108 392C110.7 382.6 113.5 364.3 115 350C116.5 335.7 119.4 317.2 117 308ZM133 308C135.4 298.8 145.6 290.6 149 296C152.4 301.4 151.8 324.9 153 340C154.2 355.1 156.3 373.9 156 385C155.7 396.1 153.4 403.8 151 405C148.6 406.2 144.7 401.4 142 392C139.3 382.6 136.5 364.3 135 350C133.5 335.7 130.6 317.2 133 308ZM355 152C351.1 140.8 347.4 134.9 343 130C338.6 125.1 333.1 121.6 329 123C324.9 124.4 320.7 130.9 319 138C317.3 145.1 318.1 156.2 319 165C319.9 173.8 320.9 182 324 190C327.1 198 331.7 209.3 337 212C342.3 214.7 350.1 208.7 355 206C359.9 203.3 366 205.2 366 196C366 186.8 358.9 163.2 355 152ZM395 152C398.9 140.8 402.6 134.9 407 130C411.4 125.1 416.9 121.6 421 123C425.1 124.4 429.3 130.9 431 138C432.7 145.1 431.9 156.2 431 165C430.1 173.8 429.1 182 426 190C422.9 198 418.3 209.3 413 212C407.7 214.7 399.9 208.7 395 206C390.1 203.3 384 205.2 384 196C384 186.8 391.1 163.2 395 152ZM373 196C371.8 186.1 368.4 201.1 365 204C361.6 206.9 357.8 210.4 353 213C348.2 215.6 340.6 215.8 337 219C333.4 222.2 333.2 227.1 332 232C330.8 236.9 326.8 244.3 330 248C333.2 251.7 343.9 251.6 351 254C358.1 256.4 368.3 271.9 372 262C375.7 252.1 374.2 205.9 373 196ZM377 196C378.2 186.1 381.6 201.1 385 204C388.4 206.9 392.2 210.4 397 213C401.8 215.6 409.4 215.8 413 219C416.6 222.2 416.8 227.1 418 232C419.2 236.9 423.2 244.3 420 248C416.8 251.7 406.1 251.6 399 254C391.9 256.4 381.7 271.9 378 262C374.3 252.1 375.8 205.9 377 196ZM325 110C323.5 108.1 316.4 108.6 312 111C307.6 113.4 302.1 118.4 299 124C295.9 129.6 294.2 138.9 294 144C293.8 149.1 295.1 154.7 298 154C300.9 153.3 307.1 145.4 311 140C314.9 134.6 318.6 127.1 321 122C323.4 116.9 326.5 111.9 325 110ZM425 110C426.5 108.1 433.6 108.6 438 111C442.4 113.4 447.9 118.4 451 124C454.1 129.6 455.8 138.9 456 144C456.2 149.1 454.9 154.7 452 154C449.1 153.3 442.9 145.4 439 140C435.1 134.6 431.4 127.1 429 122C426.6 116.9 423.5 111.9 425 110ZM313 146C310.4 144.3 301.9 154.6 298 160C294.1 165.4 291.9 172.6 290 178C288.1 183.4 286.1 188.4 287 192C287.9 195.6 291.9 199.7 295 199C298.1 198.3 301.9 192.9 305 188C308.1 183.1 311.6 177.1 313 170C314.4 162.9 315.6 147.7 313 146ZM437 146C439.6 144.3 448.1 154.6 452 160C455.9 165.4 458.1 172.6 460 178C461.9 183.4 463.9 188.4 463 192C462.1 195.6 458.1 199.7 455 199C451.9 198.3 448.1 192.9 445 188C441.9 183.1 438.4 177.1 437 170C435.6 162.9 434.4 147.7 437 146ZM372 274C368.8 267.7 360.3 265.4 353 263C345.7 260.6 334.8 256.8 329 260C323.2 263.2 320.2 274.7 319 282C317.8 289.3 318.3 297.7 322 303C325.7 308.3 334 311.6 341 313C348 314.4 357.7 313.2 363 311C368.3 308.8 370.5 306.3 372 300C373.5 293.7 375.2 280.3 372 274ZM378 274C381.2 267.7 389.7 265.4 397 263C404.3 260.6 415.2 256.8 421 260C426.8 263.2 429.8 274.7 431 282C432.2 289.3 431.7 297.7 428 303C424.3 308.3 416 311.6 409 313C402 314.4 392.3 313.2 387 311C381.7 308.8 379.5 306.3 378 300C376.5 293.7 374.8 280.3 378 274ZM342 319C338.3 311.5 323.6 307.4 319 311C314.4 314.6 315 328.6 315 340C315 351.4 316.8 367.1 319 378C321.2 388.9 325.1 401.6 328 404C330.9 406.4 333.8 400.3 336 392C338.2 383.7 340 367.4 341 355C342 342.6 345.7 326.5 342 319ZM408 319C411.7 311.5 426.4 307.4 431 311C435.6 314.6 435 328.6 435 340C435 351.4 433.2 367.1 431 378C428.8 388.9 424.9 401.6 422 404C419.1 406.4 416.2 400.3 414 392C411.8 383.7 410 367.4 409 355C408 342.6 404.3 326.5 408 319ZM368 318C364.6 313.8 350.9 312.9 347 320C343.1 327.1 345.7 347.2 345 360C344.3 372.8 341.6 387.2 343 395C344.4 402.8 349.9 408.6 353 406C356.1 403.4 358.6 390.4 361 380C363.4 369.6 365.8 355.5 367 345C368.2 334.5 371.4 322.2 368 318ZM382 318C385.4 313.8 399.1 312.9 403 320C406.9 327.1 404.3 347.2 405 360C405.7 372.8 408.4 387.2 407 395C405.6 402.8 400.1 408.6 397 406C393.9 403.4 391.4 390.4 389 380C386.6 369.6 384.2 355.5 383 345C381.8 334.5 378.6 322.2 382 318ZM110 91C108.1 90.2 108.9 96.3 105 99C101.1 101.7 86.7 105.1 87 107C87.3 108.9 102.1 110.5 107 110C111.9 109.5 115.5 107.2 116 104C116.5 100.8 111.9 91.8 110 91ZM140 91C141.9 90.2 141.1 96.3 145 99C148.9 101.7 163.3 105.1 163 107C162.7 108.9 147.9 110.5 143 110C138.1 109.5 134.5 107.2 134 104C133.5 100.8 138.1 91.8 140 91ZM373 82C371.5 64.7 366.6 82.9 364 86C361.4 89.1 363.9 96.1 358 100C352.1 103.9 331 105.3 329 109C327 112.7 340.9 115 346 122C351.1 129 354.4 138.8 359 150C363.6 161.2 370.6 199.6 373 188C375.4 176.4 374.5 99.3 373 82ZM377 82C378.5 64.7 383.4 82.9 386 86C388.6 89.1 386.1 96.1 392 100C397.9 103.9 419 105.3 421 109C423 112.7 409.1 115 404 122C398.9 129 395.6 138.8 391 150C386.4 161.2 379.4 199.6 377 188C374.6 176.4 375.5 99.3 377 82ZM84 428C81.8 427.1 75.7 433.7 74 440C72.3 446.3 73 455.5 74 465C75 474.5 78.3 495.1 80 496C81.7 496.9 82.8 478.7 84 470C85.2 461.3 87 452.1 87 445C87 437.9 86.2 428.9 84 428ZM166 428C168.2 427.1 174.3 433.7 176 440C177.7 446.3 177 455.5 176 465C175 474.5 171.7 495.1 170 496C168.3 496.9 167.2 478.7 166 470C164.8 461.3 163 452.1 163 445C163 437.9 163.8 428.9 166 428ZM104 430C102.3 430 99 438.4 98 446C97 453.6 97.5 467.2 98 475C98.5 482.8 99.5 493.7 101 492C102.5 490.3 105.8 472.8 107 465C108.2 457.2 108.5 451.9 108 446C107.5 440.1 105.7 430 104 430ZM146 430C147.7 430 151 438.4 152 446C153 453.6 152.5 467.2 152 475C151.5 482.8 150.5 493.7 149 492C147.5 490.3 144.2 472.8 143 465C141.8 457.2 141.5 451.9 142 446C142.5 440.1 144.3 430 146 430ZM340 418C338 410.4 331.1 413.3 328 417C324.9 420.7 322.5 431 322 440C321.5 449 323 461.5 325 470C327 478.5 331.4 491.4 334 490C336.6 488.6 339 474.2 340 462C341 449.8 342 425.6 340 418ZM410 418C412 410.4 418.9 413.3 422 417C425.1 420.7 427.5 431 428 440C428.5 449 427 461.5 425 470C423 478.5 418.6 491.4 416 490C413.4 488.6 411 474.2 410 462C409 449.8 408 425.6 410 418ZM344 418C346 412.1 352.4 415.4 355 420C357.6 424.6 359 435.8 359 445C359 454.2 357.4 466.7 355 474C352.6 481.3 347 491.2 345 488C343 484.8 343.2 466.9 343 455C342.8 443.1 342 423.9 344 418ZM406 418C404 412.1 397.6 415.4 395 420C392.4 424.6 391 435.8 391 445C391 454.2 392.6 466.7 395 474C397.4 481.3 403 491.2 405 488C407 484.8 406.8 466.9 407 455C407.2 443.1 408 423.9 406 418ZM47 208C45.8 201.2 37.6 196.6 34 200C30.4 203.4 27.7 217.5 26 228C24.3 238.5 22.8 255.2 24 262C25.2 268.8 30.1 271.7 33 268C35.9 264.3 38.6 250.2 41 240C43.4 229.8 48.2 214.8 47 208ZM203 208C204.2 201.2 212.4 196.6 216 200C219.6 203.4 222.3 217.5 224 228C225.7 238.5 227.2 255.2 226 262C224.8 268.8 219.9 271.7 217 268C214.1 264.3 211.4 250.2 209 240C206.6 229.8 201.8 214.8 203 208ZM297 208C295.8 201.2 287.6 196.6 284 200C280.4 203.4 277.7 217.5 276 228C274.3 238.5 272.8 255.2 274 262C275.2 268.8 280.1 271.7 283 268C285.9 264.3 288.6 250.2 291 240C293.4 229.8 298.2 214.8 297 208ZM453 208C454.2 201.2 462.4 196.6 466 200C469.6 203.4 472.3 217.5 474 228C475.7 238.5 477.2 255.2 476 262C474.8 268.8 469.9 271.7 467 268C464.1 264.3 461.4 250.2 459 240C456.6 229.8 451.8 214.8 453 208Z" fill="none" stroke="#2a2620" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      <div class="scale"><span>minder sets</span><i></i><span>meer sets</span></div></div>
+    ${now.length ? '' : '<p class="note">Nog geen training in deze periode. Rond er een af en de spieren die je trainde kleuren hier goud.</p>'}
+    <div class="cal"><h2 class="sub">Verdeling</h2>${drawWeb(g, h)}<div class="key"><span class="k1">${range === 'last' ? 'Laatste training' : 'Deze periode'}</span><span class="k2">${range === 'last' ? 'Training ervoor' : 'Periode ervoor'}</span></div></div>
+    <div class="cal"><h2 class="sub">Sets per spiergroep</h2>${CATS.map(c => `<div class="bar"><span>${c}</span><i><u style="width:${(g[c] || 0) / most * 100}%"></u></i><b>${g[c] || 0}</b></div>`).join('')}</div>`;
+};
+const signature = () => JSON.stringify([view, doneId, planNr, iso(new Date()), COLLS.map(c => [...docs(c)].sort((a, b) => a[0] < b[0] ? -1 : 1))]);
+const ready = () => COLLS.every(c => loaded.has(c));
+// Tekent alleen opnieuw als er iets veranderd is, en nooit onder je vingers terwijl je typt.
+function draw(force) {
+  if (!ready()) return;
+  const sig = signature();
+  if (!force && (sig === lastSig || $('view').contains(document.activeElement) && document.activeElement.tagName === 'INPUT')) return;
+  lastSig = sig;
+  const s = session(), log = !s && doneId && logs().find(l => l.id === doneId), n = weekLogs().length, tab = s || log ? 'train' : view, hist = tab === 'hist', muscles = tab === 'spier';
+  $('head').hidden = !!s || !!log;
+  $('live').hidden = !s;
+  $('finish').hidden = !s || !!s.plan;
+  $('planback').hidden = $('go').hidden = !s?.plan;
+  $('prog').hidden = !!s?.plan;
+  if (s?.plan) $('clock').textContent = 'Klaarzetten';
+  $('clock').classList.toggle('plan', !!s?.plan);
+  $('nav-train').hidden = $('nav-hist').hidden = $('nav-spier').hidden = !!s;
+  document.querySelector('nav').classList.toggle('busy', !!s && !s.plan);
+  $('livename').textContent = s ? 'Full body ' + s.nr : '';
+  $('title1').textContent = hist || muscles ? 'Mijn' : 'Vandaag';
+  $('title2').textContent = hist ? 'Logboek' : muscles ? 'Spieren' : 'Full body ' + nextNr();
+  $('date').textContent = new Date().toLocaleDateString('nl-BE', {weekday: 'short', day: 'numeric', month: 'short'});
+  $('week').textContent = n >= 3 ? `${n} trainingen deze week, doel gehaald` : `${n} van 3 trainingen deze week`;
+  for (const b of document.querySelectorAll('[data-nav]')) b.dataset.nav === tab ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current');
+  const focus = document.activeElement?.id;
+  $('view').innerHTML = s ? drawSession(s) : log ? drawDone(log) : hist ? drawHist() : muscles ? drawMuscles() : drawHome();
+  drawProgress();
+  drawClock();
+  drawRest();
+  drawHold();
+  if (focus && document.activeElement === document.body) $(focus)?.focus({preventScroll: true});
+}
+const top0 = () => { $('main').scrollTop = 0; };
+
+// ---- Melding met ongedaan maken ----
+let toastTimer = 0, undo = null;
+const toast = (msg, fn) => {
+  $('tmsg').textContent = msg; undo = fn || null; $('tundo').hidden = !fn; $('toast').hidden = false;
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => { $('toast').hidden = true; }, fn ? 8000 : 4000);
+};
+$('tundo').onclick = () => { undo?.(); undo = null; $('toast').hidden = true; draw(true); };
+
+// Bewaart een paar wijzigingen samen en geeft een functie terug die ze ongedaan maakt.
+const saveAll = list => {
+  const before = list.map(([path]) => { const [c, id] = path.split('/'); return [path, clone(docs(c).get(id) ?? null)]; });
+  list.forEach(([path, data]) => save(path, data));
+  return () => before.forEach(([path, data]) => save(path, data));
+};
+
+// ---- Oefening kiezen, binnen een spiergroep ----
+let pickCat = null, swapN = null, pickExtra = false;
+// Extra oefening: eerst de spiergroep, daarna de oefening.
+const openExtra = () => {
+  $('ptitle').textContent = 'Extra oefening';
+  $('psub').textContent = 'Kies eerst een spiergroep';
+  $('pclear').hidden = $('pback').hidden = true;
+  $('plist').className = 'cats';
+  $('plist').innerHTML = CATS.map(c => `<button data-group="${c}">${c}</button>`).join('');
+  if (!$('pick').open) $('pick').showModal();
+  $('plist').scrollTop = 0;
+};
+const openPick = (c, n, extra) => {
+  pickCat = c; swapN = n ?? null; pickExtra = !!extra;
+  $('plist').className = '';
+  $('pback').hidden = !(extra && n == null);
+  const s = session(), now = s.items.filter(it => !it.old).map(it => getEx(it.id)?.name || ''), old = swapN != null && getEx(s.items[swapN].id);
+  const own = [...docs('oefeningen').values()].filter(x => !catOf(x.name) && (x.cat === c || !CATS.includes(x.cat))).map(x => x.name);
+  $('ptitle').textContent = c;
+  $('psub').textContent = old ? `In de plaats van ${old.name}` : 'Kies je oefening';
+  $('pclear').hidden = !old;
+  $('plist').innerHTML = [...LIB[c], ...own].map((name, i) => {
+    const head = i === 0 ? '<h3>Favorieten</h3>' : i === FAV[c].length ? '<h3>Andere oefeningen</h3>' : '';
+    const used = now.some(x => same(x, name)), kg = findEx(name)?.[1].sets.find(x => x.kg != null)?.kg;
+    return head + `<button data-pick="${esc(name)}"${used ? ' disabled' : ''}>${esc(name)}${used ? '<small>staat er al in</small>' : kg != null ? `<small>${kgText(kg)} kg</small>` : ''}</button>`;
+  }).join('') + '<button class="own" data-own>Eigen oefening maken</button>';
+  if (!$('pick').open) $('pick').showModal();
+  $('plist').scrollTop = 0;
+};
+$('pback').onclick = openExtra;
+// Zet een oefening in de lopende training. Een oefening die je al kent, houdt haar sets en gewichten.
+// name null: deze spiergroep overslaan. values: gegevens van een nieuwe eigen oefening.
+const place = (name, values) => {
+  stopHold();
+  const s = session(), writes = [];
+  if (!s) return;
+  const it = swapN != null ? s.items[swapN] : null, old = it && getEx(it.id);
+  let at = it ? swapN : s.items.length;
+  if (it) { if (it.done.some(Boolean)) { it.old = true; at++; } else s.items.splice(swapN, 1); }
+  if (name) {
+    const hit = findEx(name), id = hit ? hit[0] : newId();
+    if (!hit || values) writes.push(['oefeningen/' + id, {note: '', rest: 90, sets: Array.from({length: planOf(pickCat).sets}, () => timed(name) ? {sec: 30} : {kg: null, reps: planOf(pickCat).reps}), ...hit?.[1], name, ...values, cat: pickCat}]);
+    // Eerste keer in deze training: zet het aanbevolen gewicht klaar. Daarna blijft staan wat jij invult.
+    const a = hit && !values && !timed(name) && !s.items.some(x => x.id === id) && !s.advice?.[id] ? advise(id, pickCat) : null;
+    if (a) {
+      s.advice = {...s.advice, [id]: a};
+      // Staat hij al klaar voor een andere dag met hetzelfde advies, laat dan staan wat daar is ingevuld.
+      if (![1, 2, 3].some(nr => nr !== (running() ? 0 : planNr) && planOfDay(nr).advice?.[id]?.from === a.from && planned(nr).some(x => x.id === id))) writes.push(['oefeningen/' + id, {...clone(hit[1]), sets: hit[1].sets.map(() => ({kg: a.kg, reps: planOf(pickCat).reps}))}]);
+    }
+    // Deed je deze oefening eerder in deze training, dan gaan die vinkjes gewoon verder.
+    const again = s.items.findIndex(x => x.id === id), done = again >= 0 ? s.items[again].done : [];
+    s.items.splice(at, 0, {cat: pickCat, id, done, ...(pickExtra ? {extra: true} : {})});
+    if (again >= 0) s.items.splice(again < at ? again : again + 1, 1);
+  }
+  if (rest && it && rest.id === it.id) rest = null;
+  const back = saveAll([...writes, [here(), s]]);
+  draw(true);
+  if (old) toast(name ? `${old.name} is nu ${name}` : pickExtra ? `${old.name} is weg` : `${pickCat} overgeslagen`, back);
+};
+$('plist').onclick = ev => {
+  const b = ev.target.closest('button');
+  if (!b) return;
+  if (b.dataset.group) return openPick(b.dataset.group, null, true);
+  $('pick').close();
+  if (b.dataset.pick) place(b.dataset.pick); else openForm();
+};
+$('pclose').onclick = () => $('pick').close();
+$('pclear').onclick = () => { $('pick').close(); place(null); };
+
+// ---- Eigen oefening maken en aanpassen ----
+const FIELDS = {name: 'fname', sets: 'fsets', reps: 'freps', kg: 'fkg', note: 'fnote', rest: 'frest'};
+const formState = () => ({...Object.fromEntries(Object.entries(FIELDS).map(([k, id]) => [k, $(id).value])), pickCat, swapN, pickExtra});
+const openForm = (id, values) => {
+  const e = id && getEx(id);
+  if (id && !e || !session()) return;
+  editId = id || null;
+  if (values) ({pickCat, swapN, pickExtra} = values);
+  $('dtitle').textContent = e ? 'Oefening aanpassen' : 'Eigen oefening';
+  $('fnums').hidden = !!e; $('fedit').hidden = !e; $('ferr').hidden = true;
+  const v = {sets: planOf(pickCat).sets, reps: planOf(pickCat).reps, kg: '', name: e?.name, note: e?.note, rest: e?.rest ?? 90, ...values};
+  for (const [k, f] of Object.entries(FIELDS)) $(f).value = v[k] ?? '';
+  $('dlg').showModal();
+  if (!e) $('fname').focus();
+};
+const fail = m => { $('ferr').textContent = m; $('ferr').hidden = false; };
+$('form').onsubmit = ev => {
+  ev.preventDefault();
+  const f = formState(), name = f.name.trim(), note = f.note.trim(), rust = num(f.rest, 900, true), hit = findEx(name);
+  if (!name) return fail('Vul een naam in.');
+  if (!rust) return fail('Vul de rust in, tussen 1 en 900 seconden.');
+  if (editId) {
+    if (hit && hit[0] !== editId) return fail('Je hebt al een oefening met deze naam.');
+    const e = getEx(editId);
+    if (e) save('oefeningen/' + editId, {...e, name, note, rest: rust, cat: pickCat});
+  } else {
+    const sets = num(f.sets, 20, true), reps = num(f.reps, 999, true), kg = num(f.kg, 999);
+    if (!sets) return fail('Vul 1 tot 20 sets in.');
+    if (reps == null) return fail('Vul het aantal herhalingen in.');
+    if (kg === undefined) return fail('Vul het gewicht in als getal, bijvoorbeeld 42,5.');
+    if (hit && session().items.some(it => !it.old && it.id === hit[0])) return fail('Deze oefening staat al in je training.');
+    place(name, {note, rest: rust, sets: Array.from({length: sets}, () => ({kg, reps}))});
+  }
+  $('dlg').close();
+  draw(true);
+};
+$('fcancel').onclick = () => $('dlg').close();
+$('fdel').onclick = () => {
+  const id = editId, e = getEx(id), s = session();
+  $('dlg').close();
+  if (!e || !s) return;
+  s.items = s.items.filter(it => it.id !== id);
+  const back = saveAll([['oefeningen/' + id, null], [here(), s]]);
+  draw(true);
+  toast(`${e.name} is verwijderd`, back);
+};
+
+// ---- Trainen ----
+// Start training nr met wat er klaarstaat. Trainde je een oefening sinds het klaarzetten, dan komt er nieuw advies.
+const startNr = nr => {
+  const plan = planOfDay(nr), writes = [], advice = {...plan.advice};
+  const items = plan.items.filter(it => !it.old && getEx(it.id)).map(it => ({...it, done: []}));
+  for (const it of items) {
+    const e = getEx(it.id), a = timed(e.name) ? null : advise(it.id, it.cat);
+    if (!a || a.from === advice[it.id]?.from) continue;
+    advice[it.id] = a;
+    writes.push(['oefeningen/' + it.id, {...e, sets: e.sets.map(() => ({kg: a.kg, reps: planOf(it.cat).reps}))}]);
+  }
+  doneId = planNr = null;
+  opened.clear();
+  saveAll([...writes, ['bezig/nu', {start: Date.now(), last: null, date: iso(new Date()), nr, items, advice}], ...(docs('bezig').has('plan' + nr) ? [['bezig/plan' + nr, null]] : [])]);
+  draw(true);
+  top0();
+};
+$('go').onclick = () => startNr(planNr);
+$('planback').onclick = () => { planNr = null; draw(true); top0(); };
+const setValue = (row, field, value) => {
+  const art = row.closest('article'), i = +row.dataset.i, e = getEx(art.dataset.id);
+  if (!e?.sets[i]) return;
+  e.sets[i][field] = value;
+  save('oefeningen/' + art.dataset.id, e);
+  art.querySelector('.goal').textContent = goal(e, session().items[+art.dataset.n]?.cat);
+  lastSig = signature();
+};
+$('view').addEventListener('input', ev => {
+  const el = ev.target, row = el.closest('.set');
+  if (!row) return;
+  const v = num(el.value, 999, el.dataset.f !== 'kg');
+  if (v !== undefined) setValue(row, el.dataset.f, v);
+});
+$('view').addEventListener('focusin', ev => { if (ev.target.tagName === 'INPUT') ev.target.select(); });
+$('view').addEventListener('focusout', ev => {
+  const el = ev.target, row = el.closest?.('.set');
+  if (el.tagName !== 'INPUT' || !row) return;
+  const s = docs('oefeningen').get(row.closest('article').dataset.id)?.sets[+row.dataset.i];
+  if (s) el.value = el.dataset.f === 'kg' ? kgText(s.kg) : el.dataset.f === 'sec' ? secOf(s) : s.reps ?? '';
+  setTimeout(() => draw(), 250);
+});
+$('finish').onclick = () => {
+  stopHold();
+  const s = session();
+  if (!s) return;
+  const items = s.items.map(it => ({id: it.id, cat: it.cat, name: getEx(it.id)?.name, sets: doneSets(it)})).filter(x => x.sets.length);
+  if (!items.length) return toast('Tik eerst op het rondje van de sets die je gedaan hebt.');
+  // Vergeten af te ronden: tel dan tot de laatste afgevinkte set.
+  const now = Date.now(), cut = !!s.last && now - s.last > 3600000, end = cut ? s.last : now;
+  doneId = `${s.date}-${newId()}`;
+  saveAll([['logboek/' + doneId, {date: s.date, at: now, day: s.nr, start: s.start, dur: Math.max(1, Math.round((end - s.start) / 1000)), cut, items, session: s}], ['bezig/nu', null]]);
+  rest = null;
+  $('toast').hidden = true;
+  draw(true);
+  top0();
+};
+$('view').addEventListener('click', ev => {
+  const b = ev.target.closest('button');
+  if (!b) return;
+  const art = b.closest('article'), row = b.closest('.set'), id = art?.dataset.id, n = +art?.dataset.n, d = b.dataset;
+  if (d.step) {
+    const input = row.querySelector(`input[data-f=${d.f}]`), kg = d.f === 'kg';
+    const v = Math.min(999, Math.max(0, (num(input.value, 999) || 0) + d.step * {kg: 2.5, reps: 1, sec: 5}[d.f]));
+    input.value = kg ? kgText(v) : v;
+    setValue(row, d.f, v);
+  } else if (b.classList.contains('tick')) {
+    const s = session(), it = s.items[n], i = +row.dataset.i;
+    it.done = Array.from({length: Math.max(it.done.length, i + 1)}, (_, k) => k === i ? !it.done[k] : !!it.done[k]);
+    s.last = Date.now();
+    s.recent = id;
+    b.setAttribute('aria-pressed', it.done[i]);
+    save('bezig/nu', s);
+    if (allDone(getEx(id), it.done)) return collapse(n, id);
+    drawProgress();
+    lastSig = signature();
+  } else if ('open' in d) { opened.add(id); draw(true); }
+  else if ('shut' in d) collapse(n, id);
+  else if ('rest' in d) {
+    rest = rest?.id === id ? null : {id, end: Date.now() + d.sec * 1000};
+    arm();
+    drawRest();
+  } else if ('hold' in d) {
+    const i = +row.dataset.i, same = hold?.id === id && hold.i === i;
+    stopHold();
+    if (!same) { hold = {id, i, start: Date.now(), goal: secOf(getEx(id).sets[i]), beeped: false}; rest = null; arm(); }
+    draw(true);
+  } else if ('more' in d || 'less' in d) {
+    const e = getEx(id), s = session();
+    if ('more' in d) { if (e.sets.length < 20) e.sets.push({...e.sets.at(-1)}); }
+    else {
+      e.sets.pop();
+      if (s.items[n].done.length > e.sets.length) { s.items[n].done.length = e.sets.length; save(here(), s); }
+    }
+    save('oefeningen/' + id, e);
+    draw(true);
+  } else if ('edit' in d) { pickCat = session().items[n].cat; openForm(id); }
+  else if ('swap' in d) openPick(session().items[n].cat, n, session().items[n].extra);
+  else if (d.cat) openPick(d.cat);
+  else if (b.id === 'extra') openExtra();
+  else if (b.id === 'start') startNr(nextNr());
+  else if (d.plan) { planNr = +d.plan; doneId = null; draw(true); top0(); }
+  else if (d.seen) { view = 'hist'; calMonth = d.seen.slice(0, 7); draw(true); top0(); openSeen(logs().filter(l => l.date === d.seen)); }
+  else if (b.id === 'quit') { rest = hold = null; 
+    // De gekozen oefeningen blijven klaarstaan; alleen de tijd en de vinkjes zijn weg.
+    const s = session(), items = s.items.filter(it => !it.old).map(it => ({...it, done: []}));
+    const back = saveAll([['bezig/nu', null], ...(items.length && s.nr <= 3 ? [['bezig/plan' + s.nr, {items, advice: s.advice || {}}]] : [])]);
+    draw(true); top0(); toast('Training gestopt, niet bewaard', back);
+  }
+  else if (b.id === 'ok') { doneId = null; view = 'train'; draw(true); top0(); }
+  else if (b.id === 'resume') {
+    const l = clone(docs('logboek').get(doneId));
+    saveAll([['bezig/nu', l.session], ['logboek/' + doneId, null]]);
+    doneId = null;
+    draw(true);
+  } else if (d.range) { range = d.range; draw(true); }
+  else if (d.mon) { calMonth = shiftMonth(+d.mon); draw(true); }
+  else if (d.date) openSeen(logs().filter(l => l.date === d.date));
+  else if (d.log) openSeen(logs().filter(l => l.id === d.log));
+});
+$('sclose').onclick = () => $('seen').close();
+$('seen').addEventListener('click', ev => {
+  if (ev.target === $('seen')) return $('seen').close(); // naast de pop-up getikt
+  const id = ev.target.closest('[data-dellog]')?.dataset.dellog;
+  if (!id) return;
+  const back = saveAll([['logboek/' + id, null]]);
+  $('seen').close();
+  draw(true);
+  toast('Training verwijderd', back);
+});
+document.querySelector('nav').addEventListener('click', ev => {
+  const b = ev.target.closest('[data-nav]');
+  if (b) { view = b.dataset.nav; doneId = calMonth = null; draw(true); top0(); }
+});
+
+// ---- Starten ----
+const slow = setTimeout(() => {
+  if (!ready()) $('loadmsg').textContent = 'Het duurt langer dan normaal. Sluit de app en open ze opnieuw.';
+  else status('Geen verbinding', true);
+}, 10000);
+const start = async kept => {
+  if (kept?.view) { view = kept.view; doneId = kept.doneId || null; planNr = kept.planNr || null; }
+  self.claude?.hot?.snapshot?.(() => ({view, doneId, planNr, form: $('dlg').open ? {id: editId, values: formState()} : null}));
+  db = await self.claude?.use?.('db');
+  if (!db) {
+    clearTimeout(slow);
+    if ($('loadmsg')) $('loadmsg').textContent = 'Je gegevens zijn nu niet bereikbaar. Open de app opnieuw.';
+    return;
+  }
+  const fresh = new Set();
+  for (const c of COLLS) db.collection(c).onSnapshot(snap => {
+    // Een lege kopie van het toestel zegt niets: wacht dan op het echte antwoord.
+    if (snap.metadata.fromCache && snap.empty) return;
+    server[c] = new Map(snap.docs.map(d => [d.id, d.data()]));
+    if (!snap.metadata.fromCache) fresh.add(c);
+    if (fresh.size === COLLS.length) { clearTimeout(slow); if (!pending.size && $('status').textContent === 'Geen verbinding') status(''); }
+    const first = !ready();
+    loaded.add(c);
+    if (first && ready()) {
+      draw(true);
+      if (kept?.form) openForm(kept.form.id, kept.form.values);
+    } else draw();
+  }, () => { dead = true; clearTimeout(slow); status('Geen verbinding. Open de app opnieuw.', true); if ($('loadmsg')) $('loadmsg').textContent = 'Je gegevens zijn nu niet bereikbaar. Open de app opnieuw.'; });
+  if (pending.size) flush();
+};
+if (self.claude?.hot?.ready) self.claude.hot.ready(start); else start(self.claude?.hot?.data);
+}
+</script>
+</body>
+</html>
