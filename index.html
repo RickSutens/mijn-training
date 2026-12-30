@@ -49,8 +49,6 @@ article h2.cat,.slot h2{font:32px/1 var(--head);color:var(--gold);letter-spacing
 .slot small{display:block;font-size:15px;font-weight:400;color:var(--soft)}
 .wk{width:100%;border-radius:0;text-align:right;padding:8px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:60px;border-bottom:1px solid var(--line);color:var(--soft)}
 .wk small{display:block;font-size:14px;color:var(--gold)}
-.wk b small{font:14px/1.3 'DM Sans',sans-serif;letter-spacing:0;text-transform:none;color:var(--soft)}
-.focus{color:var(--gold);font-weight:600;margin:0 0 12px}
 .wk b{text-align:left;font:26px/1 var(--head)}
 .wk.ok b{color:var(--ink)}.wk.ok span{color:var(--gold)}
 #start{min-height:84px;font:36px/1 var(--head);letter-spacing:.04em;margin:20px 0 14px}
@@ -540,14 +538,6 @@ const timed = name => /plank/i.test(name || '');
 const secOf = s => s.sec ?? 30;
 const CATS = Object.keys(LIB);
 const same = (a, b) => a.trim().toLowerCase() === b.trim().toLowerCase();
-// Vakken per training: 1 meer push, 2 meer pull, 3 allebei. Benen zitten in 1 en 3.
-// Een groep die hier niet staat, kan altijd nog als extra oefening. Een extra training (4 en verder) heeft alles een keer.
-const SPLIT = {
-  1: {focus: 'meer push', slots: {Borst: 2, Rug: 1, Schouders: 1, Triceps: 1, Abs: 1, Legs: 1}},
-  2: {focus: 'meer pull', slots: {Borst: 1, Rug: 2, Schouders: 1, Biceps: 1, Abs: 1}},
-  3: {focus: 'push en pull', slots: {Borst: 1, Rug: 1, Schouders: 1, Biceps: 1, Triceps: 1, Abs: 1, Legs: 1}},
-};
-const slotsOf = (nr, c) => SPLIT[nr] ? SPLIT[nr].slots[c] || 0 : 1;
 const catOf = name => CATS.find(c => LIB[c].some(x => same(x, name)));
 const findEx = name => [...docs('oefeningen')].find(([, e]) => same(e.name, name));
 
@@ -660,8 +650,8 @@ const drawHome = () => {
   return self.vriend.install() + `<button class="big main" id="start">${next > 3 ? 'Start extra training' : 'Start training'}</button>`
     + Array.from({length: Math.max(3, slots.length)}, (_, i) => {
       const l = slots[i], nr = i + 1, n = l ? 0 : planned(nr).length;
-      if (l) return `<button class="wk ok" data-seen="${esc(l.date)}"><b>Full body ${nr}${SPLIT[nr] ? `<small>${SPLIT[nr].focus}</small>` : ''}</b><span>✓ afgerond${l.dur ? ', ' + long(l.dur) : ''}</span></button>`;
-      return `<button class="wk" id="plan${nr}" data-plan="${nr}"><b>Full body ${nr}${SPLIT[nr] ? `<small>${SPLIT[nr].focus}</small>` : ''}</b><span>${nr === next ? 'nu aan de beurt' : 'later deze week'}<small>${n ? `✓ ${n === 1 ? '1 oefening' : n + ' oefeningen'} klaargezet` : 'tik om klaar te zetten'}</small></span></button>`;
+      if (l) return `<button class="wk ok" data-seen="${esc(l.date)}"><b>Full body ${nr}</b><span>✓ afgerond${l.dur ? ', ' + long(l.dur) : ''}</span></button>`;
+      return `<button class="wk" id="plan${nr}" data-plan="${nr}"><b>Full body ${nr}</b><span>${nr === next ? 'nu aan de beurt' : 'later deze week'}<small>${n ? `✓ ${n === 1 ? '1 oefening' : n + ' oefeningen'} klaargezet` : 'tik om klaar te zetten'}</small></span></button>`;
     }).join('');
 };
 const DOWN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>';
@@ -679,9 +669,7 @@ const drawSession = s => {
     const mine = s.items.map((it, n) => ({...it, n, e: getEx(it.id) && {...getEx(it.id), id: it.id}})).filter(x => (extra ? x.extra : !x.extra && x.cat === c) && x.e), now = mine.filter(x => !x.old);
     const was = mine.filter(x => x.old).map(x => `<p class="small">Ook gedaan: ${esc(x.e.name)}, ${setsText(doneSets(x).length)}</p>`).join('');
     if (!now.length && extra) return was;
-    const want = extra ? 0 : slotsOf(s.nr, c), free = Math.max(0, want - now.length);
-    if (!now.length && !free) return was;
-    const empty = Array.from({length: free}, (_, i) => `<button class="slot" data-cat="${c}"><span><h2>${c}</h2><small>${now.length + i ? 'Kies je tweede oefening' : 'Kies je oefening'}</small>${now.length + i ? '' : was}</span>${DOWN}</button>`).join('');
+    if (!now.length) return `<button class="slot" data-cat="${c}"><span><h2>${c}</h2><small>Kies je oefening</small>${was}</span>${DOWN}</button>`;
     return now.map(({n, e, done, cat: c}, k) => {
       const p = lastTime(e.id), a = s.advice?.[e.id];
       const rust = `<button class="rest" data-rest data-sec="${esc(e.rest || 90)}">${CLOCK}<span></span></button>`, fin = !s.plan && allDone(e, done);
@@ -696,11 +684,10 @@ const drawSession = s => {
       ${s.plan ? '' : rust}
       <div class="row"><button class="link" data-more style="padding-left:0">Set erbij</button>${e.sets.length > 1 ? '<button class="link" data-less>Set weg</button>' : ''}<button class="link" data-edit style="padding-right:0" aria-label="${esc(e.name)} aanpassen">Aanpassen</button></div>
       ${fin ? '<button class="big ghost" data-shut style="margin:4px 0 8px">Kleiner maken</button>' : ''}
-      ${k === now.length - 1 && !extra && !free ? `<button class="link" data-cat="${c}" style="padding:0">Nog een oefening voor ${c.toLowerCase()}</button>` : ''}</article>`;
-    }).join('') + empty;
+      ${k === now.length - 1 && !extra ? `<button class="link" data-cat="${c}" style="padding:0">Nog een oefening voor ${c.toLowerCase()}</button>` : ''}</article>`;
+    }).join('');
   };
-  return (SPLIT[s.nr] ? `<p class="focus">Full body, ${SPLIT[s.nr].focus}</p>` : '')
-    + (s.plan ? '<p class="note">De timer loopt nog niet. Zet je oefeningen klaar en tik op Start training als je begint.</p>' : '')
+  return (s.plan ? '<p class="note">De timer loopt nog niet. Zet je oefeningen klaar en tik op Start training als je begint.</p>' : '')
     + CATS.map(c => section(c)).join('') + section(null, true)
     + '<button class="big ghost" id="extra">Extra oefening toevoegen</button>' + (s.plan ? '' : '<button class="link" id="quit" style="display:block;margin:20px auto 0;color:var(--red)">Stoppen zonder bewaren</button>');
 };
