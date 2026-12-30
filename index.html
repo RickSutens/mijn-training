@@ -75,6 +75,8 @@ article h2{flex:1;font-size:20px;font-weight:600;line-height:1.2;overflow-wrap:a
 #plist.cats button:last-child{grid-column:1/-1}
 #plist h3{font:22px/1 var(--head);letter-spacing:.04em;color:var(--gold);margin:8px 4px 4px}
 #plist button~h3{margin-top:24px}
+#plist span{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}
+#plist em{font-style:normal;font-weight:400;font-size:14px;color:var(--soft)}
 #plist small{font-size:14px;color:var(--gold);flex:none}
 #plist .own{color:var(--gold);font-weight:600!important}
 .goal{font:25px/1 var(--head);color:var(--gold);white-space:nowrap}
@@ -512,7 +514,8 @@ const hms = sec => { const h = Math.floor(sec / 3600), m = Math.floor(sec / 60) 
 const long = sec => sec < 60 ? `${sec} sec` : sec < 3600 ? `${Math.round(sec / 60)} min` : `${Math.floor(sec / 3600)} u ${Math.floor(sec / 60) % 60} min`;
 const setsText = n => n === 1 ? '1 set' : `${n} sets`;
 
-// FAV staat bovenaan in de lijst, MORE is de rest.
+// FAV staat bovenaan in de lijst. MORE is een korte mix: eerst de beste compound, dan de beste isolatie.
+// OLD stond vroeger in de lijst: niet meer getoond, tenzij je er al gegevens van hebt.
 const FAV = {
   Borst: ['Barbell bench press', 'Incline dumbbell press', 'Chest fly (machine)', 'Dumbbell press'],
   Rug: ['Barbell bent over row', 'Single dumbbell row', 'Lat pulldown', 'Cable seated row'],
@@ -522,14 +525,30 @@ const FAV = {
   Abs: ['Plank', 'Crunch machine'],
   Legs: ['Leg press', 'Leg extension']};
 const MORE = {
-  Borst: ['Schuin bankdrukken met barbell', 'Chest press machine', 'Cable fly', 'Fly met dumbbells', 'Push-ups', 'Dips voor borst'],
-  Rug: ['Lat pulldown smalle greep', 'Pull-ups', 'Roeien op machine', 'T-bar row', 'Deadlift', 'Back extension'],
-  Schouders: ['Schouderdrukken', 'Schouderdrukken machine', 'Zijwaarts heffen met kabel', 'Voorwaarts heffen', 'Reverse fly', 'Face pull', 'Shrugs'],
-  Biceps: ['Biceps curl met dumbbells', 'Biceps curl met EZ-stang', 'Schuine dumbbell curl', 'Concentratiecurl'],
-  Triceps: ['Triceps pushdown met touw', 'Bankdrukken smalle greep', 'Triceps kickback'],
-  Abs: ['Crunch', 'Kabel crunch', 'Zijwaartse plank', 'Benen heffen hangend', 'Benen heffen liggend', 'Russian twist', 'Ab wheel', 'Bicycle crunch', 'Dead bug'],
-  Legs: ['Squat', 'Front squat', 'Goblet squat', 'Hack squat', 'Lunges', 'Bulgaarse split squat', 'Leg curl', 'Roemeense deadlift', 'Hip thrust', 'Kuiten heffen']};
-const LIB = Object.fromEntries(Object.keys(FAV).map(c => [c, [...FAV[c], ...MORE[c]]]));
+  Borst: ['Schuin bankdrukken met barbell', 'Dips voor borst', 'Chest press machine', 'Cable fly', 'Fly met dumbbells'],
+  Rug: ['Pull-ups', 'T-bar row', 'Deadlift', 'Straight-arm pulldown', 'Dumbbell pullover'],
+  Schouders: ['Schouderdrukken machine', 'Face pull', 'Zijwaarts heffen met kabel', 'Reverse fly'],
+  Biceps: ['Lat pulldown onderhandse greep', 'Concentratiecurl', 'Schuine dumbbell curl', 'Biceps curl met EZ-stang'],
+  Triceps: ['Diamond push-ups', 'Bankdrukken smalle greep', 'Triceps kickback', 'Triceps pushdown met touw'],
+  Abs: ['Ab wheel', 'Benen heffen hangend', 'Kabel crunch', 'Crunch'],
+  Legs: ['Squat', 'Roemeense deadlift', 'Bulgaarse split squat', 'Hip thrust', 'Leg curl', 'Kuiten heffen']};
+const OLD = {
+  Borst: ['Push-ups'],
+  Rug: ['Lat pulldown smalle greep', 'Roeien op machine', 'Back extension'],
+  Schouders: ['Schouderdrukken', 'Voorwaarts heffen', 'Shrugs'],
+  Biceps: ['Biceps curl met dumbbells'],
+  Triceps: [],
+  Abs: ['Zijwaartse plank', 'Benen heffen liggend', 'Russian twist', 'Bicycle crunch', 'Dead bug'],
+  Legs: ['Front squat', 'Goblet squat', 'Hack squat', 'Lunges']};
+const SHOWN = Object.fromEntries(Object.keys(FAV).map(c => [c, [...FAV[c], ...MORE[c]]]));
+const LIB = Object.fromEntries(Object.keys(FAV).map(c => [c, [...SHOWN[c], ...OLD[c]]]));
+// Compound: meerdere gewrichten en spieren tegelijk. De rest van de lijst is isolatie; een eigen oefening krijgt geen label.
+const COMPOUND = new Set(['Barbell bench press', 'Incline dumbbell press', 'Dumbbell press', 'Schuin bankdrukken met barbell', 'Dips voor borst', 'Chest press machine', 'Push-ups',
+  'Barbell bent over row', 'Single dumbbell row', 'Lat pulldown', 'Cable seated row', 'Pull-ups', 'T-bar row', 'Deadlift', 'Lat pulldown smalle greep', 'Roeien op machine',
+  'Military press', 'Dumbbell shoulder press', 'Dumbbell Arnold raise', 'Schouderdrukken machine', 'Face pull', 'Schouderdrukken',
+  'Chin up', 'Lat pulldown onderhandse greep', 'Dips', 'Diamond push-ups', 'Bankdrukken smalle greep',
+  'Plank', 'Ab wheel', 'Benen heffen hangend', 'Zijwaartse plank', 'Benen heffen liggend', 'Bicycle crunch', 'Dead bug',
+  'Leg press', 'Squat', 'Roemeense deadlift', 'Bulgaarse split squat', 'Hip thrust', 'Front squat', 'Goblet squat', 'Hack squat', 'Lunges'].map(x => x.toLowerCase()));
 // Standaard per spiergroep. range is het doel in herhalingen; de vakjes starten op reps.
 const PLAN = {Borst: {sets: 4, reps: 8, range: '8-10'}, Rug: {sets: 4, reps: 8, range: '8-10'}};
 const planOf = c => PLAN[c] || {sets: 3, reps: 10, range: '10-12'};
@@ -539,6 +558,7 @@ const secOf = s => s.sec ?? 30;
 const CATS = Object.keys(LIB);
 const same = (a, b) => a.trim().toLowerCase() === b.trim().toLowerCase();
 const catOf = name => CATS.find(c => LIB[c].some(x => same(x, name)));
+const kindOf = name => !catOf(name) ? '' : COMPOUND.has(name.trim().toLowerCase()) ? 'compound' : 'isolatie';
 const findEx = name => [...docs('oefeningen')].find(([, e]) => same(e.name, name));
 
 // ---- Aanbevolen gewicht ----
@@ -848,14 +868,15 @@ const openPick = (c, n, extra) => {
   $('plist').className = '';
   $('pback').hidden = !(extra && n == null);
   const s = session(), now = s.items.filter(it => !it.old).map(it => getEx(it.id)?.name || ''), old = swapN != null && getEx(s.items[swapN].id);
-  const own = [...docs('oefeningen').values()].filter(x => !catOf(x.name) && (x.cat === c || !CATS.includes(x.cat))).map(x => x.name);
+  const own = [...docs('oefeningen').values()].filter(x => { const k = catOf(x.name); return k ? k === c && !SHOWN[c].some(y => same(x.name, y)) : x.cat === c || !CATS.includes(x.cat); }).map(x => x.name);
   $('ptitle').textContent = c;
   $('psub').textContent = old ? `In de plaats van ${old.name}` : 'Kies je oefening';
   $('pclear').hidden = !old;
-  $('plist').innerHTML = [...LIB[c], ...own].map((name, i) => {
-    const head = i === 0 ? '<h3>Favorieten</h3>' : i === FAV[c].length ? '<h3>Andere oefeningen</h3>' : '';
+  $('plist').innerHTML = [...SHOWN[c], ...own].map((name, i) => {
+    const head = i === 0 ? '<h3>Favorieten</h3>' : i === FAV[c].length ? '<h3>Andere oefeningen</h3>' : i === SHOWN[c].length ? '<h3>Eerder gebruikt of zelf gemaakt</h3>' : '';
+    const kind = kindOf(name);
     const used = now.some(x => same(x, name)), kg = findEx(name)?.[1].sets.find(x => x.kg != null)?.kg;
-    return head + `<button data-pick="${esc(name)}"${used ? ' disabled' : ''}>${esc(name)}${used ? '<small>staat er al in</small>' : kg != null ? `<small>${kgText(kg)} kg</small>` : ''}</button>`;
+    return head + `<button data-pick="${esc(name)}"${used ? ' disabled' : ''}><span>${esc(name)}${kind ? ` <em>${kind}</em>` : ''}</span>${used ? '<small>staat er al in</small>' : kg != null ? `<small>${kgText(kg)} kg</small>` : ''}</button>`;
   }).join('') + '<button class="own" data-own>Eigen oefening maken</button>';
   if (!$('pick').open) $('pick').showModal();
   $('plist').scrollTop = 0;
